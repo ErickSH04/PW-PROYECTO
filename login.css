@@ -1,0 +1,393 @@
+/* =========================================================
+   LA TORNAMESA - Estilos de login.html
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   GENERAL
+   --------------------------------------------------------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: burlywood;
+    color: #3e2723;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+    color: #4a3319;
+    border-bottom: 3px solid #d2b48c;
+    padding-bottom: 8px;
+    margin: 0 0 8px;
+    font-size: 1.6rem;
+}
+
+p {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #3e2723;
+}
+
+a.enlace {
+    color: #8c5830;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a.enlace:hover {
+    text-decoration: underline;
+}
+
+/* ---------------------------------------------------------
+   BARRA SUPERIOR
+   --------------------------------------------------------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #5c4033;
+    padding: 15px 30px;
+    color: blanchedalmond;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-disco {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #d2b48c 0 18%, #1b1b1b 19% 100%);
+    box-shadow: 0 0 0 2px #3e2a20;
+}
+
+.logo-nombre {
+    color: blanchedalmond;
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.navbar a {
+    color: blanchedalmond;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    color: #ffdead;
+    text-decoration: underline;
+}
+
+/* ---------------------------------------------------------
+   TARJETA DIVIDIDA EN DOS
+   --------------------------------------------------------- */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.tarjeta {
+    display: flex;
+    width: 100%;
+    max-width: 920px;
+    background-color: #faebd7;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Lado izquierdo (café) */
+.lado-disco {
+    flex: 1;
+    background-color: #5c4033;
+    color: blanchedalmond;
+    padding: 45px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.lado-disco h2 {
+    margin: 0 0 8px;
+    font-size: 1.4rem;
+}
+
+.lado-disco p {
+    margin: 0;
+    color: #f5deb3;
+    font-size: 1rem;
+}
+
+/* Lado derecho (formulario) */
+.lado-form {
+    flex: 1;
+    padding: 45px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.subtitulo {
+    color: #6d4c41;
+    margin: 0 0 25px;
+}
+
+.campo label {
+    display: block;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #4a3319;
+    margin-bottom: 6px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border: 1px solid #d2b48c;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-size: 1rem;
+    color: #3e2723;
+}
+
+.campo input:focus {
+    outline: none;
+    border-color: #8c5830;
+    box-shadow: 0 0 0 3px rgba(140, 88, 48, 0.2);
+}
+
+/* Mensaje de error o aviso arriba del botón */
+.mensaje {
+    margin: 0 0 18px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.mensaje[hidden] {
+    display: none;
+}
+
+.mensaje.error {
+    background-color: #f8d7d0;
+    color: #7a2318;
+    border-left: 4px solid #b23a2a;
+}
+
+.mensaje.info {
+    background-color: #f5deb3;
+    color: #4a3319;
+    border-left: 4px solid #8c5830;
+}
+
+/* ---------------------------------------------------------
+   BOTONES
+   --------------------------------------------------------- */
+.boton {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #8c5830;
+    border-radius: 6px;
+    background-color: #8c5830;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.boton:hover {
+    background-color: #a0683c;
+}
+
+.pie-form {
+    text-align: center;
+    margin: 25px 0 0;
+    font-size: 0.95rem;
+}
+
+/* ---------------------------------------------------------
+   ÁLBUM MÁS POPULAR DEL MES
+   --------------------------------------------------------- */
+.album-mes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 0 25px;
+}
+
+.destacado {
+    position: relative;
+    width: 270px;
+    height: 220px;
+}
+
+.destacado img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.vinilo-atras {
+    position: absolute;
+    top: 10px;
+    left: 70px;
+    z-index: 1;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #faebd7 0 4%, #8c5830 5% 22%, transparent 23%),
+        repeating-radial-gradient(circle, #1b1b1b 0 3px, #2a2a2a 4px 6px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+    transition: transform 0.5s;
+}
+
+.album-mes:hover .vinilo-atras {
+    transform: translateX(25px) rotate(90deg);
+}
+
+.insignia {
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    z-index: 3;
+    background-color: #faebd7;
+    color: #5c4033;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.album-mes figcaption {
+    margin-top: 16px;
+    text-align: center;
+    width: 270px;
+}
+
+.album-mes figcaption strong {
+    display: block;
+    color: blanchedalmond;
+    font-size: 1.1rem;
+}
+
+.album-mes figcaption span {
+    color: #d2b48c;
+    font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------
+   OPCIONES DEL FORMULARIO
+   --------------------------------------------------------- */
+.opciones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.opciones label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.opciones input {
+    accent-color: #8c5830;
+}
+
+.separador {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 22px 0;
+    color: #8d6e63;
+    font-size: 0.85rem;
+}
+
+.separador::before,
+.separador::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #d2b48c;
+}
+
+.boton-secundario {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #8c5830;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #8c5830;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+}
+
+.boton-secundario:hover {
+    background-color: #f5eedc;
+}
+
+/* ---------------------------------------------------------
+   PIE DE PÁGINA
+   --------------------------------------------------------- */
+footer {
+    text-align: center;
+    padding: 18px;
+    background-color: #5c4033;
+    color: #f5deb3;
+    font-size: 0.85rem;
+}
+
+/* ---------------------------------------------------------
+   PANTALLAS CHICAS
+   --------------------------------------------------------- */
+@media (max-width: 760px) {
+    .tarjeta {
+        flex-direction: column;
+    }
+
+    .lado-form {
+        padding: 30px 25px;
+    }
+
+    .navbar {
+        padding: 15px 20px;
+    }
+}
