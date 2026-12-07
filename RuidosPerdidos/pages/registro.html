@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Tornamesa - Crear cuenta</title>
+    <link rel="stylesheet" href="registro.css">
+    <script src="registro.js" defer></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-disco"></span>
+            <span class="logo-nombre">La Tornamesa</span>
+        </div>
+        <a href="login.html">Iniciar sesión</a>
+    </header>
+
+    <main>
+        <div class="tarjeta">
+
+            <!-- Lado izquierdo: ventajas de tener cuenta -->
+            <aside class="lado-disco">
+                <div class="vinilo"></div>
+                <h2>Únete a La Tornamesa</h2>
+                <p>Crea tu cuenta gratis y empieza a armar tu colección.</p>
+                <ul class="ventajas">
+                    <li>Guarda tu carrito y compra más rápido</li>
+                    <li>Envío gratis en compras desde $999</li>
+                    <li>Entérate primero de los discos nuevos y usados que llegan</li>
+                </ul>
+            </aside>
+
+            <!-- Lado derecho: formulario -->
+            <section class="lado-form">
+                <h1>Crear cuenta</h1>
+                <p class="subtitulo">Solo te toma un minuto.</p>
+
+                <form id="form-registro" novalidate>
+                    <div class="campos">
+                        <div class="campo">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Daniel" autocomplete="given-name">
+                        </div>
+                        <div class="campo">
+                            <label for="apellidos">Apellidos</label>
+                            <input type="text" id="apellidos" name="apellidos" placeholder="Pérez López" autocomplete="family-name">
+                        </div>
+                        <div class="campo campo-completo">
+                            <label for="correo">Correo electrónico</label>
+                            <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com" autocomplete="email">
+                        </div>
+                        <div class="campo">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="81 1234 5678" autocomplete="tel">
+                        </div>
+                        <div class="campo">
+                            <label for="ciudad">Ciudad</label>
+                            <input type="text" id="ciudad" name="ciudad" placeholder="Monterrey" autocomplete="address-level2">
+                        </div>
+                        <div class="campo">
+                            <label for="contrasena">Contraseña</label>
+                            <input type="password" id="contrasena" name="contrasena" placeholder="••••••••" autocomplete="new-password">
+                        </div>
+                        <div class="campo">
+                            <label for="confirmar">Confirmar contraseña</label>
+                            <input type="password" id="confirmar" name="confirmar" placeholder="••••••••" autocomplete="new-password">
+                        </div>
+                    </div>
+                    <small class="ayuda">La contraseña debe tener al menos 8 caracteres.</small>
+
+                    <div class="casillas">
+                        <label><input type="checkbox" name="terminos"> Acepto los términos y condiciones</label>
+                        <label><input type="checkbox" name="ofertas" checked> Quiero recibir ofertas y novedades por correo</label>
+                    </div>
+
+                    <p class="mensaje" id="mensaje" role="alert" hidden></p>
+
+                    <button type="submit" class="boton">Crear cuenta</button>
+                </form>
+
+                <p class="pie-form">
+                    ¿Ya tienes cuenta? <a href="login.html" class="enlace">Inicia sesión</a>
+                </p>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        © 2026 La Tornamesa · Tienda de discos
+    </footer>
+
+</body>
+</html>
