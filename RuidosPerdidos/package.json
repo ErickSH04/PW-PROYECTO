@@ -1,0 +1,13 @@
+{
+  "name": "la-tornamesa",
+  "version": "1.0.0",
+  "description": "Tienda de discos La Tornamesa: front-end y API REST",
+  "main": "api/server.js",
+  "scripts": {
+    "start": "node api/server.js",
+    "test": "node api/prueba.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}

@@ -8,11 +8,10 @@ const CLAVE_USUARIO = 'tornamesa_usuario';
 
 /* ---------- Datos ---------- */
 
-// Petición asíncrona: trae la lista de discos.
-// Cuando tengan la API (punto 7), solo cambian 'discos.json'
-// por la dirección de la API, por ejemplo 'http://localhost:3000/api/discos'.
+// Petición asíncrona a la API REST (api/server.js): trae la lista de discos.
+// La página debe abrirse desde el servidor (npm start -> http://localhost:3000).
 async function obtenerDiscos() {
-    const respuesta = await fetch('../data/discos.json');
+    const respuesta = await fetch('/api/discos');
 
     if (!respuesta.ok) {
         throw new Error('Error ' + respuesta.status + ' al cargar los discos');
@@ -165,13 +164,13 @@ function mostrarAviso(texto) {
     }, 2500);
 }
 
-// Mensaje cuando algo falla al cargar (por ejemplo, si no se abrió con Live Server)
+// Mensaje cuando algo falla al cargar (por ejemplo, si la API no está encendida)
 function mostrarError(contenedor, error) {
     console.error(error);
     contenedor.innerHTML = `
         <p class="mensaje-vacio">
-            No se pudieron cargar los discos. Si abriste el archivo con doble clic,
-            ábrelo con <strong>Live Server</strong> en Visual Studio Code.
+            No se pudieron cargar los discos. Revisa que la API esté encendida
+            (<strong>npm start</strong>) y abre la tienda en <strong>http://localhost:3000</strong>.
         </p>
     `;
 }
