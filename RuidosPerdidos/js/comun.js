@@ -12,7 +12,7 @@ const CLAVE_USUARIO = 'tornamesa_usuario';
 // Cuando tengan la API (punto 7), solo cambian 'discos.json'
 // por la dirección de la API, por ejemplo 'http://localhost:3000/api/discos'.
 async function obtenerDiscos() {
-    const respuesta = await fetch('discos.json');
+    const respuesta = await fetch('../data/discos.json');
 
     if (!respuesta.ok) {
         throw new Error('Error ' + respuesta.status + ' al cargar los discos');
