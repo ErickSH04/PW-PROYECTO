@@ -1,4 +1,5 @@
 
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const discoRoutes = require('./routes/disco.routes');
@@ -22,7 +23,15 @@ app.get('/', (req, res) => {
 app.use('/api/discos', discoRoutes);
 app.use('/api/pedidos', pedidoRoutes);
 
-// Errores (siempre al final)
+// Frontend: el mismo servidor entrega las páginas de la tienda.
+// Abrir en el navegador: http://localhost:3000/pages/login.html
+// Solo se publican estas 4 carpetas (nunca la carpeta backend, donde está el .env).
+const carpetaFrontend = path.join(__dirname, '..', '..');
+['pages', 'css', 'js', 'data'].forEach(carpeta => {
+    app.use(`/${carpeta}`, express.static(path.join(carpetaFrontend, carpeta)));
+});
+
+// Siempre al final: rutas que no existen y manejo de errores
 app.use(rutaNoEncontrada);
 app.use(manejarErrores);
 

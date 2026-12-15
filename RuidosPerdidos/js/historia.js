@@ -1,5 +1,5 @@
 /* =========================================================
-   LA TORNAMESA - historia.js
+   RUIDOS PERDIDOS - historia.js
    Sala del museo: discos clásicos en línea del tiempo
    ========================================================= */
 
@@ -31,7 +31,9 @@ function crearPieza(disco) {
             <p class="pieza-artista">${disco.artista}</p>
             <p class="pieza-resumen">${disco.historia.resumen}</p>
             <ul class="pieza-datos">
-                ${Object.values(datos).map(dato => `<li>${dato}</li>`).join('')}
+                <li>${datos['Sello']}</li>
+                <li>${datos['Grabado en']}</li>
+                <li>${disco.genero}</li>
             </ul>
             <div class="pieza-botones">
                 <a href="historia-disco.html?id=${disco.id}" class="boton">Leer la historia</a>
@@ -57,7 +59,7 @@ selectOrden.addEventListener('change', pintarSala);
 
 async function iniciarSala() {
     try {
-        const discos = await obtenerDiscos();
+        const discos = await obtenerPiezasMuseo();   // el museo sigue en discos.json
         piezas = discos.filter(disco => disco.historia);
 
         contador.textContent = piezas.length === 1

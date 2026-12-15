@@ -1,14 +1,14 @@
 /* =========================================================
-   LA TORNAMESA - historia-disco.js
+   RUIDOS PERDIDOS - historia-disco.js
    Una pieza del museo: historia-disco.html?id=16
    ========================================================= */
 
 const parametros = new URLSearchParams(window.location.search);
-const idDisco = parametros.get('id');
+const idDisco = Number(parametros.get('id'));
 
 function pintarPieza(disco) {
     const historia = disco.historia;
-    document.title = `La Tornamesa - Historia de ${disco.titulo}`;
+    document.title = `Ruidos Perdidos - Historia de ${disco.titulo}`;
 
     document.querySelector('#miga-titulo').textContent = disco.titulo;
     document.querySelector('#h-anio').textContent = disco.anio;
@@ -47,7 +47,7 @@ function pintarPieza(disco) {
 
     // Si el disco también se vende, mostramos el recuadro para comprarlo
     if (disco.precio && disco.stock > 0) {
-        document.querySelector('#l-detalle').textContent = [disco.formato, disco.estado, disco.sello].filter(Boolean).join(' · ');
+        document.querySelector('#l-detalle').textContent = `${disco.formato} · ${disco.estado} · ${disco.sello}`;
         document.querySelector('#l-precio').textContent = formatoPrecio(disco.precio);
         document.querySelector('#ver-tienda').href = `detalle.html?id=${disco.id}`;
         document.querySelector('#agregar').addEventListener('click', () => agregarAlCarrito(disco));
@@ -89,7 +89,7 @@ function mostrarNoEncontrada() {
 
 async function iniciarPieza() {
     try {
-        const discos = await obtenerDiscos();
+        const discos = await obtenerPiezasMuseo();   // el museo sigue en discos.json
         const piezas = discos.filter(d => d.historia);
         const disco = piezas.find(d => d.id === idDisco);
 
