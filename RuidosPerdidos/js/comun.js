@@ -83,6 +83,110 @@ function pintarUsuario() {
     }
 }
 
+/* ---------- Carrito ----------
+   El carrito se guarda en MongoDB (rutas /api/carrito del backend).
+   En localStorage solo quedan el token y los datos básicos de la sesión. */
+
+const CLAVE_TOKEN = 'ruidos_perdidos_token';
+
+function leerToken() {
+    return localStorage.getItem(CLAVE_TOKEN);
+}
+
+// Petición a /api/carrito con el token del login.
+// Si no hay sesión o ya expiró, lanza un error con sinSesion = true.
+async function peticionCarrito(metodo = 'GET', ruta = '', cuerpo) {
+    const token = leerToken();
+
+    if (!token) {
+        const error = new Error('Inicia sesión para usar el carrito');
+        error.sinSesion = true;
+        throw error;
+    }
+
+    const opciones = {
+        method: metodo,
+        headers: { Authorization: 'Bearer ' + token }
+    };
+
+    if (cuerpo) {
+        opciones.headers['Content-Type'] = 'application/json';
+        opciones.body = JSON.stringify(cuerpo);
+    }
+
+    const respuesta = await fetch(URL_API + '/carrito' + ruta, opciones);
+    const datos = await respuesta.json();
+
+    if (respuesta.status === 401) {
+        localStorage.removeItem(CLAVE_TOKEN);
+        localStorage.removeItem(CLAVE_USUARIO);
+        const error = new Error('Tu sesión expiró, vuelve a iniciar sesión');
+        error.sinSesion = true;
+        throw error;
+    }
+
+    if (!respuesta.ok) {
+        throw new Error(datos.mensaje || 'No se pudo actualizar el carrito');
+    }
+
+    return datos;
+}
+
+// Avisa y manda al login cuando no hay sesión
+function pedirInicioSesion(mensaje) {
+    mostrarAviso(mensaje);
+    setTimeout(() => {
+        window.location.href = 'login.html';
+    }, 1500);
+}
+
+// POST /api/carrito → agrega un disco (si ya estaba, suma la cantidad)
+async function agregarAlCarrito(disco, cantidad = 1) {
+    // Solo se venden los discos que vienen de MongoDB (tienen _id)
+    if (!disco._id) {
+        mostrarAviso('Este disco todavía no está a la venta en la tienda');
+        return;
+    }
+    if (disco.stock <= 0) {
+        mostrarAviso(`"${disco.nombre}" está agotado`);
+        return;
+    }
+
+    try {
+        const carrito = await peticionCarrito('POST', '', { discoId: disco._id, cantidad });
+        actualizarContador(carrito.totalArticulos);
+        mostrarAviso(`"${disco.nombre}" se agregó al carrito`);
+    } catch (error) {
+        if (error.sinSesion) {
+            pedirInicioSesion(error.message);
+        } else {
+            mostrarAviso(error.message);
+        }
+    }
+}
+
+// Numerito rojo del carrito en la barra superior.
+// Si no se le pasa el total, lo pregunta a la API.
+async function actualizarContador(total) {
+    const contador = document.querySelector('.contador');
+    if (!contador) return;
+
+    if (total === undefined) {
+        if (!leerToken()) {
+            total = 0;
+        } else {
+            try {
+                total = (await peticionCarrito()).totalArticulos;
+            } catch (error) {
+                total = 0;
+            }
+        }
+    }
+
+    contador.textContent = total;
+    contador.hidden = total === 0;
+}
+
 /* ---------- Ayudantes para pintar ---------- */
 
 function formatoPrecio(numero) {
@@ -172,3 +276,4 @@ function mostrarError(contenedor, error) {
 /* ---------- Al cargar cualquier pantalla ---------- */
 
 pintarUsuario();
+actualizarContador();
