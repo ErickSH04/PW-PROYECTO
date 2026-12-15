@@ -12,18 +12,40 @@ const rangoPrecio = document.querySelector('#precio');
 const textoPrecio = document.querySelector('#precio-valor');
 const textoPrecioMaximo = document.querySelector('#precio-maximo');
 
-let discos = [];   // aquí se guardan todos los discos que llegan del fetch
+let discos = [];   // aquí se guardan todos los discos que llegan de la API (GET /api/discos)
+
+// Para comparar textos sin importar mayúsculas, acentos ni guiones:
+// "Hip-hop" → "hip hop",  "Electrónica" → "electronica"
+function normalizar(texto) {
+    return String(texto || '')
+        .toLowerCase()
+        .normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/-/g, ' ');
+}
+
+// En MongoDB un disco puede tener varios géneros: "Hard rock / Rock alternativo"
+function generosDe(disco) {
+    return disco.genero.split('/').map(genero => genero.trim()).filter(Boolean);
+}
+
+// ¿El disco es de ese género? "Rock" encuentra "Hard rock / Rock alternativo"
+function coincideGenero(disco, genero) {
+    return genero === 'Todos' || normalizar(disco.genero).includes(normalizar(genero));
+}
+
+function agregarOpcionGenero(genero) {
+    const opcion = document.createElement('option');
+    opcion.value = genero;
+    opcion.textContent = genero;
+    selectGenero.appendChild(opcion);
+}
 
 // Agrega al <select> un <option> por cada género que exista en los discos
 function llenarGeneros() {
-    const generos = [...new Set(discos.map(disco => disco.genero))].sort();
+    const generos = [...new Set(discos.flatMap(generosDe))]
+        .sort((a, b) => a.localeCompare(b, 'es'));
 
-    generos.forEach(genero => {
-        const opcion = document.createElement('option');
-        opcion.value = genero;
-        opcion.textContent = genero;
-        selectGenero.appendChild(opcion);
-    });
+    generos.forEach(agregarOpcionGenero);
 }
 
 // El precio máximo del filtro se ajusta al disco más caro
@@ -45,7 +67,13 @@ function leerFiltrosDeLaURL() {
         formulario.q.value = parametros.get('q');
         document.querySelector('.buscador input').value = parametros.get('q');
     }
-    if (parametros.has('genero')) selectGenero.value = parametros.get('genero');
+    if (parametros.has('genero')) {
+        const genero = parametros.get('genero');
+        // Si viene del menú un género que no está en la lista (ej. "Metal"), se agrega
+        const existe = [...selectGenero.options].some(opcion => opcion.value === genero);
+        if (!existe) agregarOpcionGenero(genero);
+        selectGenero.value = genero;
+    }
     if (parametros.has('formato')) formulario.formato.value = parametros.get('formato');
     if (parametros.has('estado')) formulario.estado.value = parametros.get('estado');
 }
@@ -61,10 +89,10 @@ function ordenar(lista, criterio) {
             copia.sort((a, b) => b.precio - a.precio);
             break;
         case 'anio':
-            copia.sort((a, b) => b.anio - a.anio);
+            copia.sort((a, b) => b.añoLanzamiento - a.añoLanzamiento);
             break;
         case 'titulo':
-            copia.sort((a, b) => a.titulo.localeCompare(b.titulo, 'es'));
+            copia.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
             break;
     }
 
@@ -72,7 +100,7 @@ function ordenar(lista, criterio) {
 }
 
 function filtrar() {
-    const texto = formulario.q.value.trim().toLowerCase();
+    const texto = normalizar(formulario.q.value.trim());
     const genero = selectGenero.value;
     const formato = formulario.formato.value;
     const estado = formulario.estado.value;
@@ -82,10 +110,10 @@ function filtrar() {
 
     const filtrados = discos.filter(disco =>
         (texto === '' ||
-            disco.titulo.toLowerCase().includes(texto) ||
-            disco.artista.toLowerCase().includes(texto) ||
-            disco.genero.toLowerCase().includes(texto)) &&
-        (genero === 'Todos' || disco.genero === genero) &&
+            normalizar(disco.nombre).includes(texto) ||
+            normalizar(disco.artista).includes(texto) ||
+            normalizar(disco.genero).includes(texto)) &&
+        coincideGenero(disco, genero) &&
         (formato === 'Todos' || disco.formato === formato) &&
         (estado === 'Todos' || disco.estado === estado) &&
         disco.precio <= precioMaximo

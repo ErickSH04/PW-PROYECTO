@@ -59,7 +59,7 @@ selectOrden.addEventListener('change', pintarSala);
 
 async function iniciarSala() {
     try {
-        const discos = await obtenerDiscos();
+        const discos = await obtenerPiezasMuseo();   // el museo sigue en discos.json
         piezas = discos.filter(disco => disco.historia);
 
         contador.textContent = piezas.length === 1

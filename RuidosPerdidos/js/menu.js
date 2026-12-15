@@ -11,26 +11,34 @@ if (usuario && usuario.nombre) {
     saludo.textContent = `Hola, ${usuario.nombre} 👋`;
 }
 
-// Carga los discos y pinta solo los que están marcados como novedad
+// Novedades: discos de la tienda (GET /api/discos), del más reciente al más antiguo.
+// Si ningún disco está marcado como novedad, se muestran los 8 más recientes.
 async function cargarNovedades() {
     const contenedor = document.querySelector('#novedades');
 
     try {
         const discos = await obtenerDiscos();
-        // Los marcados como novedad, del más reciente al más antiguo
-        const novedades = discos
-            .filter(disco => disco.novedad)
-            .sort((a, b) => b.anio - a.anio)
+        const marcados = discos.filter(disco => disco.novedad);
+        const novedades = (marcados.length > 0 ? marcados : discos)
+            .sort((a, b) => b.añoLanzamiento - a.añoLanzamiento)
             .slice(0, 8);
 
         contenedor.innerHTML = '';
         novedades.forEach(disco => {
             contenedor.appendChild(crearTarjetaDisco(disco));
         });
-
-        pintarMuseo(discos);
     } catch (error) {
         mostrarError(contenedor, error);
+    }
+}
+
+// "Del museo": las piezas con historia siguen saliendo de discos.json
+async function cargarMuseo() {
+    try {
+        const piezas = await obtenerPiezasMuseo();
+        pintarMuseo(piezas);
+    } catch (error) {
+        console.error(error);
         document.querySelector('#seccion-museo').hidden = true;
     }
 }
@@ -63,3 +71,4 @@ function pintarMuseo(discos) {
 }
 
 cargarNovedades();
+cargarMuseo();

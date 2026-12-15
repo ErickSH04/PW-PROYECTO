@@ -1,0 +1,25 @@
+{
+    // Botón "Run and Debug" (F5): prende el backend con nodemon y,
+    // cuando aparece "Servidor ejecutándose en http://localhost:3000",
+    // abre el navegador en la pantalla de login de la tienda.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Tienda: backend + navegador",
+            "type": "node",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/RuidosPerdidos/backend",
+            "runtimeExecutable": "npm",
+            "runtimeArgs": ["run", "dev"],
+            "restart": true,
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen",
+            "skipFiles": ["<node_internals>/**"],
+            "serverReadyAction": {
+                "pattern": "http://localhost:([0-9]+)",
+                "uriFormat": "http://localhost:%s/pages/login.html",
+                "action": "openExternally"
+            }
+        }
+    ]
+}

@@ -89,7 +89,7 @@ function mostrarNoEncontrada() {
 
 async function iniciarPieza() {
     try {
-        const discos = await obtenerDiscos();
+        const discos = await obtenerPiezasMuseo();   // el museo sigue en discos.json
         const piezas = discos.filter(d => d.historia);
         const disco = piezas.find(d => d.id === idDisco);
 

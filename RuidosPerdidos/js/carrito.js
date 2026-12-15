@@ -11,23 +11,29 @@ const resumen = document.querySelector('#resumen');
 
 let discos = [];
 
-// Junta lo que hay en el carrito ({id, cantidad}) con los datos de cada disco
+// Junta lo que hay en el carrito ({id, cantidad}) con los datos de cada disco de la API.
+// Si un disco ya no existe (lo borraron, o es de antes de usar MongoDB) se saca del carrito.
 function obtenerArticulos() {
-    return leerCarrito()
-        .map(item => ({ ...item, disco: discos.find(d => d.id === item.id) }))
-        .filter(item => item.disco);
+    const carrito = leerCarrito();
+    const validos = carrito.filter(item => discos.some(d => d._id === item.id));
+
+    if (validos.length !== carrito.length) {
+        guardarCarrito(validos);
+    }
+
+    return validos.map(item => ({ ...item, disco: discos.find(d => d._id === item.id) }));
 }
 
 function crearFila(articulo) {
     const { disco, cantidad } = articulo;
     const fila = document.createElement('article');
     fila.className = 'item-carrito';
-    fila.dataset.id = disco.id;
+    fila.dataset.id = disco._id;
 
     fila.innerHTML = `
-        <a href="detalle.html?id=${disco.id}" class="mini-portada${claseImagen(disco)}" style="${estiloPortada(disco)}" aria-label="Ver ${disco.titulo}">${imagenPortada(disco)}</a>
+        <a href="detalle.html?id=${disco._id}" class="mini-portada${claseImagen(disco)}" style="${estiloPortada(disco)}" aria-label="Ver ${disco.nombre}">${imagenPortada(disco)}</a>
         <div class="item-info">
-            <h3><a href="detalle.html?id=${disco.id}">${disco.titulo}</a></h3>
+            <h3><a href="detalle.html?id=${disco._id}">${disco.nombre}</a></h3>
             <p>${disco.artista} · ${disco.formato} · ${disco.estado}</p>
             <p class="precio-unitario">${formatoPrecio(disco.precio)} c/u</p>
         </div>
@@ -90,7 +96,7 @@ function pintarVacio() {
 function cambiarCantidad(id, cambio) {
     const carrito = leerCarrito();
     const item = carrito.find(i => i.id === id);
-    const disco = discos.find(d => d.id === id);
+    const disco = discos.find(d => d._id === id);
 
     item.cantidad = Math.min(Math.max(item.cantidad + cambio, 1), disco.stock);
     guardarCarrito(carrito);
@@ -98,10 +104,10 @@ function cambiarCantidad(id, cambio) {
 }
 
 function quitarDelCarrito(id) {
-    const disco = discos.find(d => d.id === id);
+    const disco = discos.find(d => d._id === id);
     guardarCarrito(leerCarrito().filter(i => i.id !== id));
     pintarCarrito();
-    mostrarAviso(`Se quitó "${disco.titulo}" del carrito`);
+    mostrarAviso(`Se quitó "${disco.nombre}" del carrito`);
 }
 
 function finalizarCompra() {
@@ -132,7 +138,7 @@ lista.addEventListener('click', evento => {
     const boton = evento.target.closest('button[data-accion]');
     if (!boton) return;
 
-    const id = Number(boton.closest('.item-carrito').dataset.id);
+    const id = boton.closest('.item-carrito').dataset.id;   // _id de MongoDB (texto)
     const accion = boton.dataset.accion;
 
     if (accion === 'sumar') cambiarCantidad(id, 1);
