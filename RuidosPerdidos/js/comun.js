@@ -41,12 +41,29 @@ async function obtenerDisco(id) {
 
     return await respuesta.json();
 }
-// Las piezas del museo siguen en el archivo local discos.json
-async function obtenerPiezasMuseo() {
-    const respuesta = await fetch('../data/discos.json');
+
+// GET /api/historia → las piezas del museo (un álbum por pieza), en orden de salida
+async function obtenerHistorias() {
+    const respuesta = await fetch(`${URL_API}/historia`);
 
     if (!respuesta.ok) {
         throw new Error('Error ' + respuesta.status + ' al cargar el museo');
+    }
+
+    return await respuesta.json();
+}
+
+// GET /api/historia/:id → una pieza con sus ediciones y la pieza anterior/siguiente,
+// o null si no existe (404) o el id no es válido (400)
+async function obtenerHistoria(id) {
+    const respuesta = await fetch(`${URL_API}/historia/${encodeURIComponent(id)}`);
+
+    if (respuesta.status === 404 || respuesta.status === 400) {
+        return null;
+    }
+
+    if (!respuesta.ok) {
+        throw new Error('Error ' + respuesta.status + ' al cargar la pieza');
     }
 
     return await respuesta.json();

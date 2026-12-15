@@ -704,3 +704,45 @@ footer p {
         display: none;
     }
 }
+
+/* ---------------------------------------------------------
+   EDICIONES EN LA TIENDA (dentro de "¿Lo quieres en tu colección?")
+   --------------------------------------------------------- */
+.ediciones {
+    flex-basis: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ediciones li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 12px 0;
+    border-top: 1px solid #f5deb3;
+}
+
+.edicion-texto {
+    flex: 1;
+    min-width: 160px;
+}
+
+.edicion-texto strong {
+    display: block;
+    color: #4a3319;
+}
+
+.edicion-texto span {
+    font-size: 0.85rem;
+    color: #6d4c41;
+}
+
+.ediciones .llevalo-precio {
+    font-size: 1.3rem;
+}
+
+.edicion-agotada {
+    opacity: 0.6;
+}
