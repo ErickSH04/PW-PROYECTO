@@ -4,6 +4,9 @@
 
 const CLAVE_USUARIO = 'tornamesa_usuario';
 
+// Algo + @ + algo + . + algo, sin espacios (la misma regla que usa la base de datos)
+const FORMATO_CORREO = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
 const formulario = document.querySelector('#form-login');
 const mensaje = document.querySelector('#mensaje');
 const enlaceOlvide = document.querySelector('#olvide');
@@ -28,6 +31,11 @@ formulario.addEventListener('submit', evento => {
 
     if (correo === '' || contrasena === '') {
         mostrarMensaje('Escribe tu correo y tu contraseña para entrar.', 'error');
+        return;
+    }
+
+    if (!FORMATO_CORREO.test(correo)) {
+        mostrarMensaje('Escribe un correo válido, por ejemplo tucorreo@ejemplo.com.', 'error');
         return;
     }
 
