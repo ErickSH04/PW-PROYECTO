@@ -401,6 +401,15 @@ a.enlace:hover {
     color: #8c5830;
 }
 
+/* Historia corta del disco (viene de MongoDB) */
+.det-historia {
+    margin: 0 0 18px;
+    padding-left: 14px;
+    border-left: 3px solid #d2b48c;
+    color: #6d4c41;
+    font-style: italic;
+}
+
 /* Tabla de datos (mismo estilo que la de tu ejercicio) */
 .ficha {
     width: 100%;
