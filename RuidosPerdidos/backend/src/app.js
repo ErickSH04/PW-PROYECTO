@@ -4,6 +4,8 @@ const express = require('express');
 const cors = require('cors');
 
 const discoRoutes = require('./routes/disco.routes');
+const authRoutes = require('./routes/auth.routes');
+
 const { rutaNoEncontrada, manejarErrores } = require('./middlewares/error.middleware');
 
 const app = express();
@@ -21,6 +23,7 @@ app.get('/', (req, res) => {
 
 // Rutas de la API
 app.use('/api/discos', discoRoutes);
+app.use('/api/auth', authRoutes);
 
 // Frontend: el mismo servidor entrega las páginas de la tienda.
 // Abrir en el navegador: http://localhost:3000/pages/login.html
