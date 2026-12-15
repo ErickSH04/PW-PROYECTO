@@ -2,6 +2,7 @@
 const mongoose = require('mongoose');
 const Disco = require('../models/disco');
 const Pedido = require('../models/pedido');
+const Carrito = require('../models/carrito');
 
 // Mismas reglas de envío que muestra el carrito (js/carrito.js)
 const ENVIO_GRATIS_DESDE = 999;
@@ -38,23 +39,14 @@ const leerArticulos = (cuerpo) => {
     return [...cantidades].map(([id, cantidad]) => ({ id, cantidad }));
 };
 
-// La BD exige un usuarioId en cada pedido.
-// Mientras no esté el login con JWT, se busca al usuario por el correo
-// con el que inició sesión. Cuando esté, se cambia por su middleware.
-const buscarUsuario = async (correo) => {
-    const texto = typeof correo === 'string' ? correo.trim() : '';
-    const usuario = texto
-        ? await mongoose.connection.collection('usuarios').findOne(
-            { correo: texto },
-            { projection: { _id: 1 }, collation: { locale: 'es', strength: 2 } }
-        )
-        : null;
-
-    if (!usuario) {
-        throw crearError(401, 'Inicia sesión con una cuenta registrada para poder comprar');
+// La BD exige un usuarioId en cada pedido. Sale del token del login
+// (verificarToken lo guarda en req.usuario), así nadie compra a nombre de otro.
+const idUsuario = (req) => {
+    const id = req.usuario && req.usuario.id;
+    if (!mongoose.isValidObjectId(id)) {
+        throw crearError(401, 'Tu sesión no es válida, vuelve a iniciar sesión');
     }
-
-    return usuario._id;
+    return id;
 };
 
 // Regresa el stock que ya se había restado si la compra no se pudo completar
@@ -67,8 +59,8 @@ const devolverStock = async (apartados) => {
 // POST /api/pedidos
 // Resta del stock lo que se compró y guarda el pedido.
 const crearPedido = async (req, res) => {
+    const usuarioId = idUsuario(req);
     const articulos = leerArticulos(req.body);
-    const usuarioId = await buscarUsuario(req.body.correo);
     const apartados = [];   // lo que ya se restó, por si hay que devolverlo
     const productos = [];
 
@@ -117,6 +109,15 @@ const crearPedido = async (req, res) => {
             envio,
             total: subtotal + envio
         });
+
+        // El carrito de la compra queda como "completado"; el siguiente disco que
+        // agregue el usuario empieza un carrito nuevo. Si esto fallara, el pedido
+        // ya está guardado, así que no se devuelve el stock.
+        try {
+            await Carrito.updateOne({ usuarioId, estado: 'activo' }, { $set: { estado: 'completado' } });
+        } catch (error) {
+            console.error('No se pudo cerrar el carrito:', error.message);
+        }
 
         res.status(201).json({
             mensaje: 'Compra realizada con éxito',

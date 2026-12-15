@@ -55,7 +55,7 @@ const formatearCarrito = async (carrito) => {
         return { productos: [], totalArticulos: 0, total: 0 };
     }
 
-    await carrito.populate('productos.discoId', 'nombre artista precio stock portada');
+    await carrito.populate('productos.discoId', 'nombre artista precio stock portada formato estado');
 
     const productos = carrito.productos
         .filter(p => p.discoId)   // por si borraron un disco que estaba en el carrito
@@ -64,6 +64,8 @@ const formatearCarrito = async (carrito) => {
             nombre: p.discoId.nombre,
             artista: p.discoId.artista,
             portada: p.discoId.portada,
+            formato: p.discoId.formato,
+            estado: p.discoId.estado,
             precio: p.discoId.precio,
             stock: p.discoId.stock,
             cantidad: p.cantidad,

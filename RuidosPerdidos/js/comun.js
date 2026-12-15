@@ -3,8 +3,6 @@
    (menú, catálogo, detalle y carrito)
    ========================================================= */
 
-const CLAVE_CARRITO = 'tornamesa_carrito';
-
 // Sesión: la guarda login.js después de POST /api/auth/login
 const CLAVE_USUARIO = 'ruidos_perdidos_usuario';   // { id, nombreUsuario, correo, rol }
 const CLAVE_TOKEN = 'ruidos_perdidos_token';       // token JWT para las rutas protegidas
@@ -72,31 +70,53 @@ function pintarUsuario() {
 
     // El círculo del usuario cierra la sesión (borra el usuario y su token)
     if (avatar) {
-        avatar.addEventListener('click', () => {
-            localStorage.removeItem(CLAVE_USUARIO);
-            localStorage.removeItem(CLAVE_TOKEN);
-        });
+        avatar.addEventListener('click', cerrarSesion);
     }
+}
+
+/* ---------- Sesión y peticiones con token ---------- */
+
+function leerToken() {
+    return localStorage.getItem(CLAVE_TOKEN);
+}
+
+function cerrarSesion() {
+    localStorage.removeItem(CLAVE_USUARIO);
+    localStorage.removeItem(CLAVE_TOKEN);
+}
+
+// Avisa y, después de un momento, lleva a la pantalla de inicio de sesión
+function irAlLogin(mensaje) {
+    mostrarAviso(mensaje);
+    setTimeout(() => {
+        window.location.href = 'login.html';
+    }, 1500);
+}
+
+// Petición a una ruta protegida de la API con el token del login:
+//   Authorization: Bearer <token>
+// Regresa { ok, status, datos } para que cada pantalla decida qué mostrar.
+async function pedirConSesion(ruta, opciones = {}) {
+    const respuesta = await fetch(`${URL_API}${ruta}`, {
+        ...opciones,
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${leerToken()}`
+        }
+    });
+
+    return { ok: respuesta.ok, status: respuesta.status, datos: await respuesta.json() };
 }
 
 /* ---------- Carrito ----------
-   El carrito es un arreglo de objetos: [{ id: '6b1eff59...', cantidad: 2 }, ...]
-   donde id es el _id del disco en MongoDB, y se guarda en el navegador (localStorage). */
+   El carrito se guarda en MongoDB (colección "carritos") con la API /api/carrito.
+   Es del usuario que inició sesión: la API lo sabe por el token.
+     GET    /api/carrito            → ver el carrito
+     POST   /api/carrito            → agregar un disco      { discoId, cantidad }
+     PUT    /api/carrito/:discoId   → cambiar la cantidad   { cantidad }
+     DELETE /api/carrito/:discoId   → quitar un disco */
 
-function leerCarrito() {
-    try {
-        return JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
-    } catch (error) {
-        return [];
-    }
-}
-
-function guardarCarrito(carrito) {
-    localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
-    actualizarContador();
-}
-
-function agregarAlCarrito(disco, cantidad = 1) {
+async function agregarAlCarrito(disco, cantidad = 1) {
     // Solo se venden los discos que vienen de MongoDB (tienen _id)
     if (!disco._id) {
         mostrarAviso('Este disco todavía no está a la venta en la tienda');
@@ -106,32 +126,61 @@ function agregarAlCarrito(disco, cantidad = 1) {
         mostrarAviso(`"${disco.nombre}" está agotado`);
         return;
     }
-
-    const carrito = leerCarrito();
-    const existente = carrito.find(item => item.id === disco._id);
-
-    if (existente) {
-        if (existente.cantidad >= disco.stock) {
-            mostrarAviso(`Ya tienes todas las copias disponibles de "${disco.nombre}"`);
-            return;
-        }
-        existente.cantidad = Math.min(existente.cantidad + cantidad, disco.stock);
-    } else {
-        carrito.push({ id: disco._id, cantidad: Math.min(cantidad, disco.stock) });
+    if (!leerToken()) {
+        irAlLogin('Inicia sesión para agregar discos a tu carrito');
+        return;
     }
 
-    guardarCarrito(carrito);
-    mostrarAviso(`"${disco.nombre}" se agregó al carrito`);
+    try {
+        const { ok, status, datos } = await pedirConSesion('/carrito', {
+            method: 'POST',
+            body: JSON.stringify({ discoId: disco._id, cantidad })
+        });
+
+        if (status === 401) {
+            cerrarSesion();
+            irAlLogin('Tu sesión terminó. Vuelve a iniciar sesión.');
+            return;
+        }
+        if (!ok) {
+            // 409: ya no alcanzan las copias, 404: el disco ya no existe
+            mostrarAviso(datos.mensaje || 'No se pudo agregar el disco');
+            return;
+        }
+
+        pintarContador(datos.totalArticulos);
+        mostrarAviso(`"${disco.nombre}" se agregó al carrito`);
+    } catch (error) {
+        console.error(error);
+        mostrarAviso('No se pudo conectar con el servidor');
+    }
 }
 
-// Actualiza el numerito rojo del carrito en la barra superior
-function actualizarContador() {
+// Pone el numerito del carrito en la barra superior
+function pintarContador(total) {
     const contador = document.querySelector('.contador');
     if (!contador) return;
 
-    const total = leerCarrito().reduce((suma, item) => suma + item.cantidad, 0);
     contador.textContent = total;
-    contador.hidden = total === 0;
+    contador.hidden = !total;
+}
+
+// Pregunta a la API cuántos discos hay en el carrito
+async function actualizarContador() {
+    if (!document.querySelector('.contador') || !leerToken()) {
+        pintarContador(0);
+        return;
+    }
+
+    try {
+        const { ok, status, datos } = await pedirConSesion('/carrito');
+        if (status === 401) {
+            cerrarSesion();   // el token ya venció: se trata como si no hubiera sesión
+        }
+        pintarContador(ok ? datos.totalArticulos : 0);
+    } catch (error) {
+        pintarContador(0);   // si el servidor está apagado, la página sigue funcionando
+    }
 }
 
 /* ---------- Ayudantes para pintar ---------- */
@@ -219,5 +268,6 @@ function mostrarError(contenedor, error) {
 }
 
 /* ---------- Al cargar cualquier pantalla ---------- */
+localStorage.removeItem('tornamesa_carrito');   // el carrito viejo del navegador ya no se usa
 actualizarContador();
 pintarUsuario();
