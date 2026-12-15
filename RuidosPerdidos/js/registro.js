@@ -87,7 +87,7 @@ formulario.addEventListener('submit', async evento => {
 
         // Enviar los datos al backend
         const respuesta = await fetch(
-            'http://localhost:3000/api/auth/registro',
+            'https://pw-proyecto.onrender.com/api/auth/registro',
             {
                 method: 'POST',
 

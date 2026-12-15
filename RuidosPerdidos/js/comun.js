@@ -3,7 +3,7 @@ const CLAVE_USUARIO = 'ruidos_perdidos_usuario';   // { id, nombreUsuario, corre
 const CLAVE_TOKEN = 'ruidos_perdidos_token';       // token JWT para las rutas protegidas
 
 // Dirección de la API REST (backend con Express + MongoDB)
-const URL_API = 'http://localhost:3000/api';
+const URL_API = 'https://pw-proyecto.onrender.com/api';
 
 /*
    DATOS

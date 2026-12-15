@@ -104,8 +104,8 @@ formulario.addEventListener('submit', async evento => {
     try {
         const respuesta = await fetch(
             modoEdicion
-                ? `http://localhost:3000/api/discos/${idDisco}`
-                : 'http://localhost:3000/api/discos',
+                ? `https://pw-proyecto.onrender.com/api/discos/${idDisco}`
+                : 'https://pw-proyecto.onrender.com/api/discos',
             {
                 method: modoEdicion ? 'PUT' : 'POST',
                 headers: {
