@@ -396,3 +396,65 @@ input::-ms-clear {
     width: 20px;
     height: 20px;
 }
+
+
+/* =========================================================
+   AJUSTES PARA EL NUEVO FORMULARIO DE REGISTRO
+   ========================================================= */
+
+/* Evitar que los campos desborden sus columnas */
+.campos {
+    align-items: start;
+}
+
+.campo {
+    min-width: 0;
+}
+
+/* Dar un poco más de espacio al formulario */
+.lado-form {
+    padding: 40px;
+}
+
+/* Evitar que el formulario se comprima demasiado */
+.tarjeta {
+    align-items: stretch;
+}
+
+/* Ajustes para tablets y celulares */
+@media (max-width: 760px) {
+
+    main {
+        align-items: flex-start;
+        padding: 25px 15px;
+    }
+
+    .lado-disco {
+        padding: 35px 25px;
+    }
+
+    .lado-form {
+        padding: 30px 25px;
+    }
+}
+
+/* En celulares, mostrar los campos en una sola columna */
+@media (max-width: 500px) {
+
+    .campos {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-completo {
+        grid-column: auto;
+    }
+
+    .navbar {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .logo-nombre {
+        font-size: 1.2rem;
+    }
+}
