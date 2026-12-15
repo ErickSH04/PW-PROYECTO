@@ -1,5 +1,5 @@
 /* =========================================================
-   LA TORNAMESA - carrito.js
+   RUIDOS PERDIDOS - carrito.js
    Lista del carrito, cantidades, totales y finalizar compra
    ========================================================= */
 

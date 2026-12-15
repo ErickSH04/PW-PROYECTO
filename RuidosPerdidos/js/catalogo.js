@@ -1,5 +1,5 @@
 /* =========================================================
-   LA TORNAMESA - catalogo.js
+   RUIDOS PERDIDOS - catalogo.js
    Filtros, búsqueda y orden del catálogo
    ========================================================= */
 

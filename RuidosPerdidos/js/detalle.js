@@ -1,5 +1,5 @@
 /* =========================================================
-   LA TORNAMESA - detalle.js
+   RUIDOS PERDIDOS - detalle.js
    Muestra el disco que viene en la URL: detalle.html?id=6b1eff59...
    (el id es el _id del disco en MongoDB)
    ========================================================= */
@@ -16,7 +16,7 @@ let discoActual = null;
 let cantidad = 1;
 
 function pintarDetalle(disco) {
-    document.title = `La Tornamesa - ${disco.nombre}`;
+    document.title = `Ruidos Perdidos - ${disco.nombre}`;
 
     document.querySelector('#miga-titulo').textContent = disco.nombre;
     const funda = document.querySelector('#funda');

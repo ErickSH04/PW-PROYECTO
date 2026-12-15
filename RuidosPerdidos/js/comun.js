@@ -1,5 +1,5 @@
 /* =========================================================
-   LA TORNAMESA - Funciones que comparten varias pantallas
+   RUIDOS PERDIDOS - Funciones que comparten varias pantallas
    (menú, catálogo, detalle y carrito)
    ========================================================= */
 

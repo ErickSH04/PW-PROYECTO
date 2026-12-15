@@ -1,5 +1,5 @@
 /* =========================================================
-   LA TORNAMESA - contrasena.js
+   RUIDOS PERDIDOS - contrasena.js
    Botón de "ojito" para ver u ocultar la contraseña.
    Se usa en login.html y registro.html.
    ========================================================= */

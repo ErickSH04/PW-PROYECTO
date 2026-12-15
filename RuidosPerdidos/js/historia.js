@@ -1,5 +1,5 @@
 /* =========================================================
-   LA TORNAMESA - historia.js
+   RUIDOS PERDIDOS - historia.js
    Sala del museo: discos clásicos en línea del tiempo
    ========================================================= */
 

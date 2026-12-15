@@ -1,5 +1,5 @@
 /* =========================================================
-   LA TORNAMESA - menu.js
+   RUIDOS PERDIDOS - menu.js
    Saludo al usuario y discos de "Novedades"
    ========================================================= */
 

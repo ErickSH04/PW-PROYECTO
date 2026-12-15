@@ -1,5 +1,5 @@
 /* =========================================================
-   LA TORNAMESA - login.js
+   RUIDOS PERDIDOS - login.js
    ========================================================= */
 
 const CLAVE_USUARIO = 'tornamesa_usuario';
