@@ -36,7 +36,7 @@ const esquemaUsuario = new mongoose.Schema({
     },
     rol:{
         type:String,
-        default:'cliente'
+        default:'Cliente'   // igual que los usuarios que ya están en la base
     },
     fechaRegistro:{
         type:Date,

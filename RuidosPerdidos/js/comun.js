@@ -4,7 +4,10 @@
    ========================================================= */
 
 const CLAVE_CARRITO = 'tornamesa_carrito';
-const CLAVE_USUARIO = 'tornamesa_usuario';
+
+// Sesión: la guarda login.js después de POST /api/auth/login
+const CLAVE_USUARIO = 'ruidos_perdidos_usuario';   // { id, nombreUsuario, correo, rol }
+const CLAVE_TOKEN = 'ruidos_perdidos_token';       // token JWT para las rutas protegidas
 
 // Dirección de la API REST (backend con Express + MongoDB)
 const URL_API = 'http://localhost:3000/api';
@@ -62,14 +65,16 @@ function pintarUsuario() {
     const avatar = document.querySelector('.avatar');
     const usuario = leerUsuario();
 
-    if (avatar && usuario && usuario.nombre) {
-        avatar.textContent = usuario.nombre.charAt(0).toUpperCase();
+    const nombre = usuario && (usuario.nombreUsuario || usuario.nombre);
+    if (avatar && nombre) {
+        avatar.textContent = nombre.charAt(0).toUpperCase();
     }
 
-    // El círculo del usuario cierra la sesión
+    // El círculo del usuario cierra la sesión (borra el usuario y su token)
     if (avatar) {
         avatar.addEventListener('click', () => {
             localStorage.removeItem(CLAVE_USUARIO);
+            localStorage.removeItem(CLAVE_TOKEN);
         });
     }
 }
