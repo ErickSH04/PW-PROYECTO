@@ -1,6 +1,0 @@
-PORT=3000
-
-MONGODB_URI=mongodb+srv://gibran_12:Gibran12@pw-proyecto.4trvc5d.mongodb.net/
-
-JWT_SECRET=648acbde5fa4e865b9fe1d9a9fdf9f2532239814b3f140c4c380bf98f5b00d261851f20832cdae361b9a14bd0d9fea90f321549f0694bcf281e877bc80569249
-JWT_EXPIRES_IN=72h
