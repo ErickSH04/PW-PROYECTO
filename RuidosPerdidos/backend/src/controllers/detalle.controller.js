@@ -1,6 +1,6 @@
 const Disco = require('../models/disco');
 
-// GET /api/detalle/:id
+// GET /api/detalle/:id → los datos de un disco para su página de detalle
 exports.obtenerDetalle = async (req, res, next) => {
     try {
         const disco = await Disco.findById(req.params.id);

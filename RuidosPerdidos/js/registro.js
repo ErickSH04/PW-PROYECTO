@@ -1,8 +1,3 @@
-
-/* =========================================================
-   RUIDOS PERDIDOS - registro.js
-   ========================================================= */
-
 const formulario = document.querySelector('#form-registro');
 const mensaje = document.querySelector('#mensaje');
 

@@ -1,10 +1,3 @@
-/* =========================================================
-   RUIDOS PERDIDOS - Estilos de menu.html
-   ========================================================= */
-
-/* ---------------------------------------------------------
-   GENERAL
-   --------------------------------------------------------- */
 * {
     box-sizing: border-box;
 }
@@ -122,9 +115,9 @@ a.enlace:hover {
     background-color: #f5eedc;
 }
 
-/* ---------------------------------------------------------
+/*
    BARRA SUPERIOR
-   --------------------------------------------------------- */
+   */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -291,9 +284,9 @@ a.enlace:hover {
     display: none;
 }
 
-/* ---------------------------------------------------------
+/*
    BANNER DE BIENVENIDA
-   --------------------------------------------------------- */
+   */
 .banner {
     display: flex;
     align-items: center;
@@ -344,9 +337,9 @@ a.enlace:hover {
     background-color: rgba(255, 235, 205, 0.1);
 }
 
-/* ---------------------------------------------------------
+/*
    ÁLBUM MÁS POPULAR DEL MES
-   --------------------------------------------------------- */
+   */
 .album-mes {
     display: flex;
     flex-direction: column;
@@ -430,9 +423,9 @@ a.enlace:hover {
     font-size: 0.9rem;
 }
 
-/* ---------------------------------------------------------
+/*
    ACCESOS RÁPIDOS
-   --------------------------------------------------------- */
+   */
 .accesos {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -479,9 +472,9 @@ a.enlace:hover {
     color: #6d4c41;
 }
 
-/* ---------------------------------------------------------
+/*
    GÉNEROS
-   --------------------------------------------------------- */
+   */
 .generos {
     display: flex;
     flex-wrap: wrap;
@@ -519,9 +512,9 @@ a.enlace:hover {
     margin: 0;
 }
 
-/* ---------------------------------------------------------
+/*
    POR QUÉ COMPRAR CON NOSOTROS
-   --------------------------------------------------------- */
+   */
 .beneficios {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -558,9 +551,9 @@ a.enlace:hover {
     font-size: 0.95rem;
 }
 
-/* ---------------------------------------------------------
+/*
    DEL MUSEO
-   --------------------------------------------------------- */
+   */
 .museo-intro {
     margin: -8px 0 20px;
     color: #6d4c41;
@@ -645,9 +638,9 @@ a.enlace:hover {
     margin-bottom: 6px;
 }
 
-/* ---------------------------------------------------------
+/*
    TARJETAS DE DISCOS
-   --------------------------------------------------------- */
+   */
 .discos {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -876,9 +869,9 @@ a.enlace:hover {
     transform: translateY(-2px);
 }
 
-/* ---------------------------------------------------------
+/*
    AVISO (mensaje que aparece abajo a la derecha)
-   --------------------------------------------------------- */
+   */
 .aviso {
     position: fixed;
     bottom: 25px;
@@ -904,9 +897,9 @@ a.enlace:hover {
     transform: translateY(0);
 }
 
-/* ---------------------------------------------------------
+/*
    PIE DE PÁGINA
-   --------------------------------------------------------- */
+   */
 footer {
     text-align: center;
     padding: 18px;
@@ -936,9 +929,9 @@ footer p {
     color: #f5deb3;
 }
 
-/* ---------------------------------------------------------
+/*
    PANTALLAS CHICAS
-   --------------------------------------------------------- */
+   */
 @media (max-width: 900px) {
     .accesos,
     .discos {

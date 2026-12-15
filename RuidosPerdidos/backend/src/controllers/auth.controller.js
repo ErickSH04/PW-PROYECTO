@@ -6,7 +6,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { enviarCorreoBienvenida } = require('../services/correo.service');
 
-// Registrar un nuevo usuario
+// POST /api/auth/registro  { nombre, apellido1, apellido2, nombreUsuario, correo, pass } → crea una cuenta nueva
 const registrarUsuario = async (req, res) => {
     try {
         const nuevoUsuario = req.body;
@@ -111,7 +111,7 @@ const registrarUsuario = async (req, res) => {
     }
 };
 
-// Iniciar sesión
+// POST /api/auth/login  { identificador, pass } → revisa la contraseña y regresa el token
 const iniciarSesion = async (req, res) => {
     try {
         const identificador = req.body.identificador;
@@ -190,7 +190,7 @@ const iniciarSesion = async (req, res) => {
     }
 };
 
-// Verificar si el token de sesión es válido
+// GET /api/auth/verificar → confirma que el token sigue siendo válido
 const verificarSesion = (req, res) => {
     return res.status(200).json({
         mensaje: 'Sesión válida.',

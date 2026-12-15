@@ -1,8 +1,3 @@
-/* =========================================================
-   RUIDOS PERDIDOS - Funciones que comparten varias pantallas
-   (menú, catálogo, detalle y carrito)
-   ========================================================= */
-
 // Sesión: la guarda login.js después de POST /api/auth/login
 const CLAVE_USUARIO = 'ruidos_perdidos_usuario';   // { id, nombreUsuario, correo, rol }
 const CLAVE_TOKEN = 'ruidos_perdidos_token';       // token JWT para las rutas protegidas
@@ -10,7 +5,9 @@ const CLAVE_TOKEN = 'ruidos_perdidos_token';       // token JWT para las rutas p
 // Dirección de la API REST (backend con Express + MongoDB)
 const URL_API = 'http://localhost:3000/api';
 
-/* ---------- Datos ---------- */
+/*
+   DATOS
+   */
 
 // GET /api/discos → todos los discos de la tienda (MongoDB)
 async function obtenerDiscos() {
@@ -64,7 +61,9 @@ async function obtenerHistoria(id) {
     return await respuesta.json();
 }
 
-/* ---------- Usuario ---------- */
+/*
+   USUARIO
+   */
 
 function leerDatoSesion(clave) {
     return localStorage.getItem(clave) ||
@@ -95,7 +94,9 @@ function pintarUsuario() {
     }
 }
 
-/* ---------- Sesión y peticiones con token ---------- */
+/*
+   SESIÓN Y PETICIONES CON TOKEN
+   */
 
 function leerToken() {
     return leerDatoSesion(CLAVE_TOKEN);
@@ -132,13 +133,15 @@ async function pedirConSesion(ruta, opciones = {}) {
     return { ok: respuesta.ok, status: respuesta.status, datos: await respuesta.json() };
 }
 
-/* ---------- Carrito ----------
+/*
+   CARRITO
    El carrito se guarda en MongoDB (colección "carritos") con la API /api/carrito.
    Es del usuario que inició sesión: la API lo sabe por el token.
      GET    /api/carrito            → ver el carrito
      POST   /api/carrito            → agregar un disco      { discoId, cantidad }
      PUT    /api/carrito/:discoId   → cambiar la cantidad   { cantidad }
-     DELETE /api/carrito/:discoId   → quitar un disco */
+     DELETE /api/carrito/:discoId   → quitar un disco
+   */
 
 async function agregarAlCarrito(disco, cantidad = 1) {
     // Solo se venden los discos que vienen de MongoDB (tienen _id)
@@ -207,7 +210,9 @@ async function actualizarContador() {
     }
 }
 
-/* ---------- Ayudantes para pintar ---------- */
+/*
+   AYUDANTES PARA PINTAR
+   */
 
 function formatoPrecio(numero) {
     return '$' + numero.toLocaleString('es-MX');
@@ -354,7 +359,9 @@ function mostrarError(contenedor, error) {
     `;
 }
 
-/* ---------- Al cargar cualquier pantalla ---------- */
+/*
+   AL CARGAR CUALQUIER PANTALLA
+   */
 localStorage.removeItem('tornamesa_carrito');   // el carrito viejo del navegador ya no se usa
 actualizarContador();
 pintarUsuario();

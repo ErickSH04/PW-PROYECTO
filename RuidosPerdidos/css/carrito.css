@@ -1,10 +1,3 @@
-/* =========================================================
-   RUIDOS PERDIDOS - Estilos de carrito.html
-   ========================================================= */
-
-/* ---------------------------------------------------------
-   GENERAL
-   --------------------------------------------------------- */
 * {
     box-sizing: border-box;
 }
@@ -122,9 +115,9 @@ a.enlace:hover {
     background-color: #f5eedc;
 }
 
-/* ---------------------------------------------------------
+/* 
    BARRA SUPERIOR
-   --------------------------------------------------------- */
+   */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -269,9 +262,9 @@ a.enlace:hover {
     background-color: #ffdead;
 }
 
-/* ---------------------------------------------------------
+/*
    DISTRIBUCIÓN: lista a la izquierda, resumen a la derecha
-   --------------------------------------------------------- */
+ */
 .carrito {
     display: grid;
     grid-template-columns: 1fr 320px;
@@ -287,9 +280,9 @@ a.enlace:hover {
     padding: 13px;
 }
 
-/* ---------------------------------------------------------
+/* 
    LISTA DE DISCOS
-   --------------------------------------------------------- */
+  */
 .lista {
     background-color: #faebd7;
     padding: 5px 25px;
@@ -457,9 +450,9 @@ a.enlace:hover {
     margin: 0 0 20px;
 }
 
-/* ---------------------------------------------------------
+/* 
    RESUMEN
-   --------------------------------------------------------- */
+ */
 .resumen {
     position: sticky;
     top: 20px;
@@ -520,9 +513,9 @@ a.enlace:hover {
     margin-top: 15px;
 }
 
-/* ---------------------------------------------------------
+/* 
    COMPRA TERMINADA
-   --------------------------------------------------------- */
+    */
 .confirmacion {
     text-align: center;
     padding: 50px 30px;
@@ -554,9 +547,9 @@ a.enlace:hover {
     margin-top: 20px;
 }
 
-/* ---------------------------------------------------------
+/*
    AVISO (mensaje que aparece abajo a la derecha)
-   --------------------------------------------------------- */
+ */
 .aviso {
     position: fixed;
     bottom: 25px;
@@ -582,9 +575,9 @@ a.enlace:hover {
     transform: translateY(0);
 }
 
-/* ---------------------------------------------------------
+/* 
    PIE DE PÁGINA
-   --------------------------------------------------------- */
+  */
 footer {
     text-align: center;
     padding: 18px;
@@ -614,9 +607,9 @@ footer p {
     color: #f5deb3;
 }
 
-/* ---------------------------------------------------------
+/* 
    PANTALLAS CHICAS
-   --------------------------------------------------------- */
+   */
 @media (max-width: 850px) {
     .carrito {
         grid-template-columns: 1fr;

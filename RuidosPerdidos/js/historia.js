@@ -1,8 +1,3 @@
-/* =========================================================
-   RUIDOS PERDIDOS - historia.js
-   Sala del museo: discos clásicos en línea del tiempo
-   ========================================================= */
-
 const contenedor = document.querySelector('#piezas');
 const contador = document.querySelector('#contador-piezas');
 const selectOrden = document.querySelector('#orden-sala');

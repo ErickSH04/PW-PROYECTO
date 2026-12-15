@@ -1,14 +1,3 @@
-/* =========================================================
-   RUIDOS PERDIDOS - carrito.js
-   Lista del carrito, cantidades, totales y finalizar compra.
-   Todo se guarda en MongoDB con la API (necesita haber iniciado sesión):
-     GET    /api/carrito            → ver el carrito          (consultar)
-     POST   /api/carrito            → agregar (catálogo/detalle, en comun.js)  (crear)
-     PUT    /api/carrito/:discoId   → cambiar la cantidad     (actualizar)
-     DELETE /api/carrito/:discoId   → quitar un disco         (eliminar)
-     POST   /api/pedidos            → finalizar la compra
-   ========================================================= */
-
 const ENVIO_GRATIS_DESDE = 999;
 const COSTO_ENVIO = 99;
 
@@ -240,9 +229,11 @@ function mostrarConfirmacion(numeroPedido) {
     document.querySelector('.titulo-pagina').textContent = 'Compra terminada';
 }
 
-/* ---------- Eventos ----------
+/*
+   EVENTOS
    Un solo "escuchador" para todos los botones de la lista:
-   revisamos qué botón se presionó con data-accion */
+   revisamos qué botón se presionó con data-accion
+   */
 lista.addEventListener('click', evento => {
     const boton = evento.target.closest('button[data-accion]');
     if (!boton) return;
@@ -257,7 +248,9 @@ lista.addEventListener('click', evento => {
 
 document.querySelector('#finalizar').addEventListener('click', finalizarCompra);
 
-/* ---------- Inicio ---------- */
+/*
+   INICIO
+   */
 async function iniciarCarrito() {
     if (!leerToken()) {
         pintarSinSesion();

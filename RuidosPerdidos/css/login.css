@@ -1,10 +1,3 @@
-/* =========================================================
-   RUIDOS PERDIDOS - Estilos de login.html
-   ========================================================= */
-
-/* ---------------------------------------------------------
-   GENERAL
-   --------------------------------------------------------- */
 * {
     box-sizing: border-box;
 }
@@ -44,9 +37,9 @@ a.enlace:hover {
     text-decoration: underline;
 }
 
-/* ---------------------------------------------------------
+/*
    BARRA SUPERIOR
-   --------------------------------------------------------- */
+   */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -89,9 +82,9 @@ a.enlace:hover {
     text-decoration: underline;
 }
 
-/* ---------------------------------------------------------
+/*
    TARJETA DIVIDIDA EN DOS
-   --------------------------------------------------------- */
+   */
 main {
     flex: 1;
     display: flex;
@@ -198,9 +191,9 @@ main {
     border-left: 4px solid #8c5830;
 }
 
-/* ---------------------------------------------------------
+/*
    BOTONES
-   --------------------------------------------------------- */
+   */
 .boton {
     display: block;
     width: 100%;
@@ -228,9 +221,9 @@ main {
     font-size: 0.95rem;
 }
 
-/* ---------------------------------------------------------
+/*
    ÁLBUM MÁS POPULAR DEL MES
-   --------------------------------------------------------- */
+   */
 .album-mes {
     display: flex;
     flex-direction: column;
@@ -308,9 +301,9 @@ main {
     font-size: 0.9rem;
 }
 
-/* ---------------------------------------------------------
+/*
    OPCIONES DEL FORMULARIO
-   --------------------------------------------------------- */
+   */
 .opciones {
     display: flex;
     justify-content: space-between;
@@ -364,9 +357,9 @@ main {
     background-color: #f5eedc;
 }
 
-/* ---------------------------------------------------------
+/*
    PIE DE PÁGINA
-   --------------------------------------------------------- */
+   */
 footer {
     text-align: center;
     padding: 18px;
@@ -375,9 +368,9 @@ footer {
     font-size: 0.85rem;
 }
 
-/* ---------------------------------------------------------
+/*
    PANTALLAS CHICAS
-   --------------------------------------------------------- */
+   */
 @media (max-width: 760px) {
     .tarjeta {
         flex-direction: column;
@@ -392,9 +385,9 @@ footer {
     }
 }
 
-/* ---------------------------------------------------------
+/*
    OJITO PARA VER LA CONTRASEÑA (lo agrega js/contrasena.js)
-   --------------------------------------------------------- */
+   */
 
 /* Escondemos el ojito que pone Edge solo, porque desaparece
    en cuanto el campo pierde el foco y ya no se puede volver a usar */

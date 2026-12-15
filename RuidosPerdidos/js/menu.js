@@ -1,10 +1,3 @@
-
-
-/* =========================================================
-   RUIDOS PERDIDOS - menu.js
-   Saludo al usuario y discos de "Novedades"
-   ========================================================= */
-
 // Saludo con el nombre del usuario que inició sesión
 const saludo = document.querySelector('#saludo');
 const usuario = leerUsuario();

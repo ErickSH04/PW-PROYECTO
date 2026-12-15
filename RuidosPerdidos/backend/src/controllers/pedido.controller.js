@@ -8,7 +8,7 @@ const Carrito = require('../models/carrito');
 const ENVIO_GRATIS_DESDE = 999;
 const COSTO_ENVIO = 99;
 
-// Error con código HTTP para que lo responda el middleware de errores
+// Error con código HTTP; error.middleware lo responde en JSON
 const crearError = (status, mensaje) => {
     const error = new Error(mensaje);
     error.status = status;
@@ -56,8 +56,7 @@ const devolverStock = async (apartados) => {
     ));
 };
 
-// POST /api/pedidos
-// Resta del stock lo que se compró y guarda el pedido.
+// POST /api/pedidos  { articulos } → resta el stock y guarda el pedido
 const crearPedido = async (req, res) => {
     const usuarioId = idUsuario(req);
     const articulos = leerArticulos(req.body);

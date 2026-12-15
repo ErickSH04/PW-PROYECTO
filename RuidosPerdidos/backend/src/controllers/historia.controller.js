@@ -54,8 +54,7 @@ const resumenPieza = pieza => pieza
     ? { _id: pieza._id, nombre: pieza.nombre, añoLanzamiento: pieza.añoLanzamiento }
     : null;
 
-// GET /api/historia
-// Regresa las piezas del museo para historia.html, en orden de salida
+// GET /api/historia → las piezas del museo en orden de salida, para historia.html
 exports.obtenerHistorias = async (req, res, next) => {
     try {
         const piezas = await buscarPiezas();
@@ -65,9 +64,8 @@ exports.obtenerHistorias = async (req, res, next) => {
     }
 };
 
-// GET /api/historia/:id
-// Regresa una pieza (con todas sus ediciones) para historia-disco.html.
-// Sirve el id de cualquiera de sus ediciones. También trae la pieza anterior y la siguiente.
+// GET /api/historia/:id → una pieza con sus ediciones y la pieza anterior y siguiente, para historia-disco.html
+// (sirve el id de cualquiera de sus ediciones)
 exports.obtenerHistoria = async (req, res, next) => {
     try {
         const disco = await Disco.findById(req.params.id);

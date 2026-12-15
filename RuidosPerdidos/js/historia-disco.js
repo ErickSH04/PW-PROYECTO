@@ -1,8 +1,3 @@
-/* =========================================================
-   RUIDOS PERDIDOS - historia-disco.js
-   Una pieza del museo: historia-disco.html?id=<_id de MongoDB>
-   ========================================================= */
-
 const parametros = new URLSearchParams(window.location.search);
 const idPieza = parametros.get('id');
 

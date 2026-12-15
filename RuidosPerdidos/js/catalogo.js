@@ -1,8 +1,3 @@
-/* =========================================================
-   RUIDOS PERDIDOS - catalogo.js
-   Filtros, búsqueda y orden del catálogo
-   ========================================================= */
-
 const formulario = document.querySelector('#filtros');
 const contenedor = document.querySelector('#resultados');
 const textoTotal = document.querySelector('#total-resultados');
@@ -136,7 +131,9 @@ function pintarResultados(lista) {
     });
 }
 
-/* ---------- Eventos ---------- */
+/*
+   EVENTOS
+   */
 
 // Cada vez que cambias algo en los filtros se vuelve a filtrar
 formulario.addEventListener('input', filtrar);
@@ -150,7 +147,9 @@ formulario.addEventListener('reset', () => {
     setTimeout(filtrar, 0);
 });
 
-/* ---------- Inicio ---------- */
+/*
+   INICIO
+   */
 async function iniciarCatalogo() {
     try {
         discos = await obtenerDiscos();

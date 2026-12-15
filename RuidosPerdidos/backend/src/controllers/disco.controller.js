@@ -3,8 +3,7 @@ const Disco = require('../models/disco');
 // Evita que caracteres como ( o * rompan la búsqueda con expresión regular
 const escaparTexto = texto => texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-// GET /api/discos
-// Filtros opcionales: ?genero=Rock  ?buscar=oasis  (busca en nombre y artista)
+// GET /api/discos → todos los discos (se puede filtrar con ?genero=Rock o ?buscar=oasis, que busca en nombre y artista)
 exports.obtenerDiscos = async (req, res, next) => {
     try {
         const filtro = {};
@@ -24,7 +23,7 @@ exports.obtenerDiscos = async (req, res, next) => {
     }
 };
 
-// GET /api/discos/:id
+// GET /api/discos/:id → un solo disco
 exports.obtenerDisco = async (req, res, next) => {
     try {
         const disco = await Disco.findById(req.params.id);
@@ -38,7 +37,7 @@ exports.obtenerDisco = async (req, res, next) => {
     }
 };
 
-// POST /api/discos  (solo administrador)
+// POST /api/discos  { nombre, artista, precio, ... } → crea un disco (solo el administrador)
 exports.crearDisco = async (req, res, next) => {
     try {
         const disco = await Disco.create(req.body);
@@ -48,7 +47,7 @@ exports.crearDisco = async (req, res, next) => {
     }
 };
 
-// PUT /api/discos/:id  (solo administrador)
+// PUT /api/discos/:id  { campos a cambiar } → actualiza un disco (solo el administrador)
 exports.actualizarDisco = async (req, res, next) => {
     try {
         delete req.body._id;   // el id de Mongo no se puede cambiar
@@ -67,7 +66,7 @@ exports.actualizarDisco = async (req, res, next) => {
     }
 };
 
-// DELETE /api/discos/:id  (solo administrador)
+// DELETE /api/discos/:id → borra un disco (solo el administrador)
 exports.eliminarDisco = async (req, res, next) => {
     try {
         const disco = await Disco.findByIdAndDelete(req.params.id);

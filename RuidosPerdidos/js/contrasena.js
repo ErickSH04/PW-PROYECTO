@@ -1,9 +1,3 @@
-/* =========================================================
-   RUIDOS PERDIDOS - contrasena.js
-   Botón de "ojito" para ver u ocultar la contraseña.
-   Se usa en login.html y registro.html.
-   ========================================================= */
-
 const ICONO_OJO = `
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>

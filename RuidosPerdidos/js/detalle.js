@@ -1,9 +1,3 @@
-/* =========================================================
-   RUIDOS PERDIDOS - detalle.js
-   Muestra el disco que viene en la URL: detalle.html?id=6b1eff59...
-   (el id es el _id del disco en MongoDB)
-   ========================================================= */
-
 const parametros = new URLSearchParams(window.location.search);
 const idDisco = parametros.get('id');
 
@@ -126,7 +120,9 @@ botonAgregar.addEventListener('click', () => {
     actualizarCantidad();
 });
 
-/* ---------- Inicio ---------- */
+/*
+   INICIO
+   */
 async function iniciarDetalle() {
     try {
         // GET /api/detalle/:id → null si no existe

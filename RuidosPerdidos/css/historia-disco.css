@@ -1,10 +1,3 @@
-/* =========================================================
-   RUIDOS PERDIDOS - Estilos de historia-disco.html
-   ========================================================= */
-
-/* ---------------------------------------------------------
-   GENERAL
-   --------------------------------------------------------- */
 * {
     box-sizing: border-box;
 }
@@ -122,9 +115,9 @@ a.enlace:hover {
     background-color: #f5eedc;
 }
 
-/* ---------------------------------------------------------
+/*
    BARRA SUPERIOR
-   --------------------------------------------------------- */
+   */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -269,9 +262,9 @@ a.enlace:hover {
     background-color: #ffdead;
 }
 
-/* ---------------------------------------------------------
+/*
    ENCABEZADO DE LA PIEZA
-   --------------------------------------------------------- */
+   */
 .exhibicion {
     padding: 40px;
 }
@@ -306,9 +299,9 @@ a.enlace:hover {
     font-size: 1.25rem;
 }
 
-/* ---------------------------------------------------------
+/*
    CUERPO: portada + ficha a la izquierda, texto a la derecha
-   --------------------------------------------------------- */
+   */
 .exhibicion-cuerpo {
     display: grid;
     grid-template-columns: 340px 1fr;
@@ -425,9 +418,9 @@ a.enlace:hover {
     font-size: 0.95rem;
 }
 
-/* ---------------------------------------------------------
+/*
    TEXTO DE LA HISTORIA
-   --------------------------------------------------------- */
+   */
 .exhibicion-texto p {
     margin: 0 0 18px;
     font-size: 1.12rem;
@@ -531,9 +524,9 @@ a.enlace:hover {
     gap: 14px;
 }
 
-/* ---------------------------------------------------------
+/*
    NAVEGAR ENTRE PIEZAS
-   --------------------------------------------------------- */
+   */
 .navegacion-piezas {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -565,9 +558,9 @@ a.enlace:hover {
     background-color: #faebd7;
 }
 
-/* ---------------------------------------------------------
+/*
    AVISO (mensaje que aparece abajo a la derecha)
-   --------------------------------------------------------- */
+   */
 .aviso {
     position: fixed;
     bottom: 25px;
@@ -593,9 +586,9 @@ a.enlace:hover {
     transform: translateY(0);
 }
 
-/* ---------------------------------------------------------
+/*
    PIE DE PÁGINA
-   --------------------------------------------------------- */
+   */
 footer {
     text-align: center;
     padding: 18px;
@@ -625,9 +618,9 @@ footer p {
     color: #f5deb3;
 }
 
-/* ---------------------------------------------------------
+/*
    PANTALLAS CHICAS
-   --------------------------------------------------------- */
+   */
 @media (max-width: 900px) {
     .exhibicion-cuerpo {
         grid-template-columns: 1fr;
@@ -705,9 +698,9 @@ footer p {
     }
 }
 
-/* ---------------------------------------------------------
+/*
    EDICIONES EN LA TIENDA (dentro de "¿Lo quieres en tu colección?")
-   --------------------------------------------------------- */
+   */
 .ediciones {
     flex-basis: 100%;
     margin: 0;

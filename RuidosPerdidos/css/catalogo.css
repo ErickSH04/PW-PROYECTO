@@ -1,10 +1,3 @@
-/* =========================================================
-   RUIDOS PERDIDOS - Estilos de catalogo.html
-   ========================================================= */
-
-/* ---------------------------------------------------------
-   GENERAL
-   --------------------------------------------------------- */
 * {
     box-sizing: border-box;
 }
@@ -122,9 +115,9 @@ a.enlace:hover {
     background-color: #f5eedc;
 }
 
-/* ---------------------------------------------------------
+/*
    BARRA SUPERIOR
-   --------------------------------------------------------- */
+   */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -269,9 +262,9 @@ a.enlace:hover {
     background-color: #ffdead;
 }
 
-/* ---------------------------------------------------------
+/*
    DISTRIBUCIÓN: filtros a la izquierda, resultados a la derecha
-   --------------------------------------------------------- */
+   */
 .catalogo {
     display: grid;
     grid-template-columns: 250px 1fr;
@@ -279,9 +272,9 @@ a.enlace:hover {
     align-items: start;
 }
 
-/* ---------------------------------------------------------
+/*
    FILTROS
-   --------------------------------------------------------- */
+   */
 .filtros {
     position: sticky;
     top: 20px;
@@ -375,9 +368,9 @@ a.enlace:hover {
     background-color: #f5eedc;
 }
 
-/* ---------------------------------------------------------
+/*
    RESULTADOS
-   --------------------------------------------------------- */
+   */
 .resultados {
     margin-bottom: 0;
 }
@@ -420,9 +413,9 @@ a.enlace:hover {
     grid-template-columns: repeat(3, 1fr);
 }
 
-/* ---------------------------------------------------------
+/*
    TARJETAS DE DISCOS
-   --------------------------------------------------------- */
+   */
 .discos {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -613,9 +606,9 @@ a.enlace:hover {
 }
 
 
-/* ---------------------------------------------------------
+/*
    AVISO (mensaje que aparece abajo a la derecha)
-   --------------------------------------------------------- */
+   */
 .aviso {
     position: fixed;
     bottom: 25px;
@@ -641,9 +634,9 @@ a.enlace:hover {
     transform: translateY(0);
 }
 
-/* ---------------------------------------------------------
+/*
    PIE DE PÁGINA
-   --------------------------------------------------------- */
+   */
 footer {
     text-align: center;
     padding: 18px;
@@ -673,9 +666,9 @@ footer p {
     color: #f5deb3;
 }
 
-/* ---------------------------------------------------------
+/*
    PANTALLAS CHICAS
-   --------------------------------------------------------- */
+   */
 @media (max-width: 900px) {
     .catalogo {
         grid-template-columns: 1fr;

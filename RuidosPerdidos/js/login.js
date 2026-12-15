@@ -1,8 +1,3 @@
-
-/* =========================================================
-   RUIDOS PERDIDOS - login.js
-   ========================================================= */
-
 // Claves para guardar la sesión en localStorage
 const CLAVE_USUARIO = 'ruidos_perdidos_usuario';
 const CLAVE_TOKEN = 'ruidos_perdidos_token';
