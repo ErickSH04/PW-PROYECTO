@@ -1,6 +1,10 @@
 
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
+
+const discoRoutes = require('./routes/disco.routes');
+const { rutaNoEncontrada, manejarErrores } = require('./middlewares/error.middleware');
 
 const app = express();
 
@@ -14,5 +18,20 @@ app.get('/', (req, res) => {
         mensaje: 'API REST de Ruidos Perdidos funcionando correctamente'
     });
 });
+
+// Rutas de la API
+app.use('/api/discos', discoRoutes);
+
+// Frontend: el mismo servidor entrega las páginas de la tienda.
+// Abrir en el navegador: http://localhost:3000/pages/login.html
+// Solo se publican estas 4 carpetas (nunca la carpeta backend, donde está el .env).
+const carpetaFrontend = path.join(__dirname, '..', '..');
+['pages', 'css', 'js', 'data'].forEach(carpeta => {
+    app.use(`/${carpeta}`, express.static(path.join(carpetaFrontend, carpeta)));
+});
+
+// Siempre al final: rutas que no existen y manejo de errores
+app.use(rutaNoEncontrada);
+app.use(manejarErrores);
 
 module.exports = app;
