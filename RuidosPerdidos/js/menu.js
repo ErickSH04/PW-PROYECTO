@@ -60,41 +60,38 @@ async function cargarNovedades() {
     }
 }
 
-// "Del museo": las piezas con historia siguen saliendo de discos.json
+// "Del museo": las piezas con historia (GET /api/historia), en orden de salida
 async function cargarMuseo() {
     try {
-        const piezas = await obtenerPiezasMuseo();
-        pintarMuseo(piezas);
+        const piezas = await obtenerHistorias();
+        pintarMuseo(piezas.slice(0, 4));   // solo una probadita: las 4 más antiguas
     } catch (error) {
         console.error(error);
         document.querySelector('#seccion-museo').hidden = true;
     }
 }
 
-// Sección "Del museo": los discos que tienen historia
-function pintarMuseo(discos) {
+// Sección "Del museo": tarjetas cortas que llevan a historia-disco.html
+function pintarMuseo(piezas) {
     const contenedor = document.querySelector('#museo');
-    const clasicos = discos
-        .filter(disco => disco.historia)
-        .sort((a, b) => a.anio - b.anio);
 
     contenedor.innerHTML = '';
-    clasicos.forEach(disco => {
-        const pieza = document.createElement('article');
-        pieza.className = 'pieza-mini';
-        pieza.innerHTML = `
-            <a href="historia-disco.html?id=${disco.id}" class="pieza-portada${claseImagen(disco)}" style="${estiloPortada(disco)}" aria-label="Historia de ${disco.titulo}">
-                ${imagenPortada(disco)}
+    piezas.forEach(pieza => {
+        const articulo = document.createElement('article');
+        articulo.className = 'pieza-mini';
+        articulo.innerHTML = `
+            <a href="historia-disco.html?id=${pieza._id}" class="pieza-portada${claseImagen(pieza)}" style="${estiloPortada(pieza)}" aria-label="Historia de ${pieza.nombre}">
+                ${imagenPortada(pieza)}
             </a>
             <div>
-                <span class="pieza-anio">${disco.anio}</span>
-                <h3>${disco.titulo}</h3>
-                <p class="pieza-artista">${disco.artista}</p>
-                <p>${disco.historia.resumen}</p>
-                <a href="historia-disco.html?id=${disco.id}" class="enlace">Leer su historia →</a>
+                <span class="pieza-anio">${pieza.añoLanzamiento}</span>
+                <h3>${pieza.nombre}</h3>
+                <p class="pieza-artista">${pieza.artista}</p>
+                <p>${pieza.historia}</p>
+                <a href="historia-disco.html?id=${pieza._id}" class="enlace">Leer su historia →</a>
             </div>
         `;
-        contenedor.appendChild(pieza);
+        contenedor.appendChild(articulo);
     });
 }
 
