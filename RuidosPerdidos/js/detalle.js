@@ -1,6 +1,7 @@
 /* =========================================================
-   LA TORNAMESA - detalle.js
-   Muestra el disco que viene en la URL: detalle.html?id=3
+   RUIDOS PERDIDOS - detalle.js
+   Muestra el disco que viene en la URL: detalle.html?id=6b1eff59...
+   (el id es el _id del disco en MongoDB)
    ========================================================= */
 
 const parametros = new URLSearchParams(window.location.search);
