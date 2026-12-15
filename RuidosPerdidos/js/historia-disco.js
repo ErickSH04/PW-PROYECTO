@@ -1,78 +1,113 @@
 /* =========================================================
    RUIDOS PERDIDOS - historia-disco.js
-   Una pieza del museo: historia-disco.html?id=16
+   Una pieza del museo: historia-disco.html?id=<_id de MongoDB>
    ========================================================= */
 
 const parametros = new URLSearchParams(window.location.search);
-const idDisco = Number(parametros.get('id'));
+const idPieza = parametros.get('id');
 
-function pintarPieza(disco) {
-    const historia = disco.historia;
-    document.title = `Ruidos Perdidos - Historia de ${disco.titulo}`;
+function pintarPieza(pieza) {
+    document.title = `Ruidos Perdidos - Historia de ${pieza.nombre}`;
 
-    document.querySelector('#miga-titulo').textContent = disco.titulo;
-    document.querySelector('#h-anio').textContent = disco.anio;
-    document.querySelector('#h-titulo').textContent = disco.titulo;
-    document.querySelector('#h-artista').textContent = disco.artista;
+    document.querySelector('#miga-titulo').textContent = pieza.nombre;
+    document.querySelector('#h-anio').textContent = pieza.añoLanzamiento;
+    document.querySelector('#h-titulo').textContent = pieza.nombre;
+    document.querySelector('#h-artista').textContent = pieza.artista;
 
     // Portada
     const funda = document.querySelector('#funda');
-    funda.setAttribute('style', estiloPortada(disco));
-    document.querySelector('#funda-titulo').textContent = disco.titulo;
-    document.querySelector('#funda-artista').textContent = disco.artista;
-    if (disco.portada) {
+    funda.setAttribute('style', estiloPortada(pieza));
+    document.querySelector('#funda-titulo').textContent = pieza.nombre;
+    document.querySelector('#funda-artista').textContent = pieza.artista;
+    if (pieza.portada) {
         funda.classList.add('con-imagen');
-        funda.insertAdjacentHTML('afterbegin', imagenPortada(disco));
+        funda.insertAdjacentHTML('afterbegin', imagenPortada(pieza));
     }
 
-    // Ficha técnica: recorremos el objeto "datos" (clave: valor)
-    const ficha = document.querySelector('#ficha');
-    ficha.innerHTML = '';
-    Object.entries(historia.datos).forEach(([clave, valor]) => {
-        const fila = document.createElement('div');
-        fila.innerHTML = `<dt>${clave}</dt><dd>${valor}</dd>`;
-        ficha.appendChild(fila);
-    });
+    pintarFicha(pieza);
 
-    // Historia: un <p> por cada párrafo del arreglo "texto"
+    // Historia: primero la descripción del álbum y luego su historia
     const texto = document.querySelector('#h-texto');
     texto.innerHTML = '';
-    historia.texto.forEach(parrafo => {
-        const p = document.createElement('p');
-        p.textContent = parrafo;
-        texto.appendChild(p);
-    });
+    [pieza.descripcion, pieza.historia]
+        .filter(parrafo => parrafo)
+        .forEach(parrafo => {
+            const p = document.createElement('p');
+            p.textContent = parrafo;
+            texto.appendChild(p);
+        });
 
-    document.querySelector('#h-curiosidad').textContent = historia.curiosidad;
+    // Su lugar en la línea del tiempo del museo
+    const aniosDesdeSalida = new Date().getFullYear() - pieza.añoLanzamiento;
+    document.querySelector('#h-curiosidad').textContent =
+        `Salió en ${pieza.añoLanzamiento}, hace ${aniosDesdeSalida} años. ` +
+        `Es la pieza ${pieza.posicion} de ${pieza.total} en la sala, contando del disco más antiguo al más reciente.`;
 
-    // Si el disco también se vende, mostramos el recuadro para comprarlo
-    if (disco.precio && disco.stock > 0) {
-        document.querySelector('#l-detalle').textContent = `${disco.formato} · ${disco.estado} · ${disco.sello}`;
-        document.querySelector('#l-precio').textContent = formatoPrecio(disco.precio);
-        document.querySelector('#ver-tienda').href = `detalle.html?id=${disco.id}`;
-        document.querySelector('#agregar').addEventListener('click', () => agregarAlCarrito(disco));
-        document.querySelector('#llevalo').hidden = false;
-    }
+    pintarEdiciones(pieza.ediciones);
 }
 
-// Enlaces a la pieza anterior y siguiente (ordenadas por año)
-function pintarNavegacion(disco, piezas) {
-    const ordenadas = [...piezas].sort((a, b) => a.anio - b.anio);
-    const posicion = ordenadas.findIndex(p => p.id === disco.id);
-    const anterior = ordenadas[posicion - 1];
-    const siguiente = ordenadas[posicion + 1];
+// Ficha técnica: se recorre un objeto (clave: valor), igual que antes con "datos"
+function pintarFicha(pieza) {
+    const formatos = [...new Set(pieza.ediciones.map(edicion => edicion.formato))];
+    const datos = {
+        'Artista': pieza.artista,
+        'Lanzamiento': pieza.añoLanzamiento,
+        'Género': pieza.genero,
+        'En la tienda': formatos.join(', ')
+    };
 
-    if (anterior) {
+    const ficha = document.querySelector('#ficha');
+    ficha.innerHTML = '';
+    Object.entries(datos).forEach(([clave, valor]) => {
+        const fila = document.createElement('div');
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+        dt.textContent = clave;
+        dd.textContent = valor;
+        fila.append(dt, dd);
+        ficha.appendChild(fila);
+    });
+}
+
+// Las ediciones que se venden: cada una lleva a su página de detalle para comprarla
+function pintarEdiciones(ediciones) {
+    if (!ediciones || ediciones.length === 0) return;
+
+    const lista = document.querySelector('#ediciones');
+    lista.innerHTML = '';
+
+    ediciones.forEach(edicion => {
+        const agotada = edicion.stock <= 0;
+        const item = document.createElement('li');
+        if (agotada) item.className = 'edicion-agotada';
+
+        item.innerHTML = `
+            <div class="edicion-texto">
+                <strong>${edicion.formato} · ${edicion.estado}</strong>
+                <span>${agotada ? 'Agotado' : edicion.stock === 1 ? '¡Última copia!' : `${edicion.stock} copias`}</span>
+            </div>
+            <span class="llevalo-precio">${formatoPrecio(edicion.precio)}</span>
+            <a href="detalle.html?id=${edicion._id}" class="boton">${agotada ? 'Ver disco' : 'Comprar'}</a>
+        `;
+        lista.appendChild(item);
+    });
+
+    document.querySelector('#llevalo').hidden = false;
+}
+
+// Enlaces a la pieza anterior y siguiente (la API ya las manda calculadas por año)
+function pintarNavegacion(pieza) {
+    if (pieza.anterior) {
         const enlace = document.querySelector('#anterior');
-        enlace.href = `historia-disco.html?id=${anterior.id}`;
-        enlace.textContent = `← ${anterior.titulo} (${anterior.anio})`;
+        enlace.href = `historia-disco.html?id=${pieza.anterior._id}`;
+        enlace.textContent = `← ${pieza.anterior.nombre} (${pieza.anterior.añoLanzamiento})`;
         enlace.hidden = false;
     }
 
-    if (siguiente) {
+    if (pieza.siguiente) {
         const enlace = document.querySelector('#siguiente');
-        enlace.href = `historia-disco.html?id=${siguiente.id}`;
-        enlace.textContent = `${siguiente.titulo} (${siguiente.anio}) →`;
+        enlace.href = `historia-disco.html?id=${pieza.siguiente._id}`;
+        enlace.textContent = `${pieza.siguiente.nombre} (${pieza.siguiente.añoLanzamiento}) →`;
         enlace.hidden = false;
     }
 }
@@ -89,17 +124,16 @@ function mostrarNoEncontrada() {
 
 async function iniciarPieza() {
     try {
-        const discos = await obtenerPiezasMuseo();   // el museo sigue en discos.json
-        const piezas = discos.filter(d => d.historia);
-        const disco = piezas.find(d => d.id === idDisco);
+        // GET /api/historia/:id → null si no existe
+        const pieza = idPieza ? await obtenerHistoria(idPieza) : null;
 
-        if (!disco) {
+        if (!pieza) {
             mostrarNoEncontrada();
             return;
         }
 
-        pintarPieza(disco);
-        pintarNavegacion(disco, piezas);
+        pintarPieza(pieza);
+        pintarNavegacion(pieza);
     } catch (error) {
         mostrarError(document.querySelector('#exhibicion'), error);
     }

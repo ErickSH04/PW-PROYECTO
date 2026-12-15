@@ -84,26 +84,13 @@ function pintarSimilares(disco, discos) {
     similares.forEach(d => contenedor.appendChild(crearTarjetaDisco(d)));
 }
 
-// Si el disco de la tienda también es una pieza del museo (discos.json),
-// se muestra el recuadro que lleva a su historia completa
-async function pintarAvisoMuseo(disco) {
-    const normalizar = texto => (texto || '').trim().toLowerCase();
-
-    try {
-        const piezas = await obtenerPiezasMuseo();
-        const pieza = piezas.find(p =>
-            p.historia &&
-            normalizar(p.titulo) === normalizar(disco.nombre) &&
-            normalizar(p.artista) === normalizar(disco.artista)
-        );
-
-        if (pieza) {
-            const aviso = document.querySelector('#aviso-museo');
-            aviso.href = `historia-disco.html?id=${pieza.id}`;
-            aviso.hidden = false;
-        }
-    } catch (error) {
-        console.error(error);   // si el museo no carga, el detalle se sigue viendo igual
+// Si el disco tiene historia, es una pieza del museo: se muestra el recuadro
+// que lleva a historia-disco.html (GET /api/historia/:id acepta el id de cualquier edición)
+function pintarAvisoMuseo(disco) {
+    if (disco.historia) {
+        const aviso = document.querySelector('#aviso-museo');
+        aviso.href = `historia-disco.html?id=${disco._id}`;
+        aviso.hidden = false;
     }
 }
 
