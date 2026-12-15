@@ -1,5 +1,5 @@
 /* =========================================================
-   LA TORNAMESA - historia-disco.js
+   RUIDOS PERDIDOS - historia-disco.js
    Una pieza del museo: historia-disco.html?id=16
    ========================================================= */
 
@@ -8,7 +8,7 @@ const idDisco = Number(parametros.get('id'));
 
 function pintarPieza(disco) {
     const historia = disco.historia;
-    document.title = `La Tornamesa - Historia de ${disco.titulo}`;
+    document.title = `Ruidos Perdidos - Historia de ${disco.titulo}`;
 
     document.querySelector('#miga-titulo').textContent = disco.titulo;
     document.querySelector('#h-anio').textContent = disco.anio;
@@ -89,7 +89,7 @@ function mostrarNoEncontrada() {
 
 async function iniciarPieza() {
     try {
-        const discos = await obtenerDiscos();
+        const discos = await obtenerPiezasMuseo();   // el museo sigue en discos.json
         const piezas = discos.filter(d => d.historia);
         const disco = piezas.find(d => d.id === idDisco);
 

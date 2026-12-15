@@ -1,5 +1,5 @@
 /* =========================================================
-   LA TORNAMESA - Estilos de registro.html
+   RUIDOS PERDIDOS - Estilos de registro.html
    ========================================================= */
 
 /* ---------------------------------------------------------
@@ -302,22 +302,6 @@ main {
     grid-column: 1 / -1;
 }
 
-.casillas {
-    margin-bottom: 20px;
-}
-
-.casillas label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-    font-size: 0.92rem;
-}
-
-.casillas input {
-    accent-color: #8c5830;
-}
-
 .ayuda {
     display: block;
     margin: -12px 0 16px;
@@ -357,4 +341,58 @@ footer {
     .campos {
         grid-template-columns: 1fr;
     }
+}
+
+/* ---------------------------------------------------------
+   OJITO PARA VER LA CONTRASEÑA (lo agrega js/contrasena.js)
+   --------------------------------------------------------- */
+
+/* Escondemos el ojito que pone Edge solo, porque desaparece
+   en cuanto el campo pierde el foco y ya no se puede volver a usar */
+input::-ms-reveal,
+input::-ms-clear {
+    display: none;
+}
+
+.con-ojito {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.campo .con-ojito input {
+    margin-bottom: 0;
+    padding-right: 48px;   /* espacio para que el texto no quede debajo del botón */
+}
+
+.ver-contrasena {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #8d6e63;
+    cursor: pointer;
+}
+
+.ver-contrasena:hover {
+    color: #8c5830;
+    background-color: rgba(140, 88, 48, 0.1);
+}
+
+.ver-contrasena:focus-visible {
+    outline: 2px solid #8c5830;
+    outline-offset: 1px;
+}
+
+.ver-contrasena svg {
+    width: 20px;
+    height: 20px;
 }

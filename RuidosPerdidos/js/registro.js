@@ -1,8 +1,11 @@
 /* =========================================================
-   LA TORNAMESA - registro.js
+   RUIDOS PERDIDOS - registro.js
    ========================================================= */
 
 const CLAVE_USUARIO = 'tornamesa_usuario';
+
+// Algo + @ + algo + . + algo, sin espacios (la misma regla que usa la base de datos)
+const FORMATO_CORREO = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 const formulario = document.querySelector('#form-registro');
 const mensaje = document.querySelector('#mensaje');
@@ -19,10 +22,9 @@ function revisarFormulario(datos) {
     const faltante = obligatorios.find(campo => datos[campo] === '');
 
     if (faltante) return 'Llena tu nombre, apellidos, correo y contraseña para crear tu cuenta.';
-    if (!datos.correo.includes('@')) return 'Escribe un correo válido.';
+    if (!FORMATO_CORREO.test(datos.correo)) return 'Escribe un correo válido, por ejemplo tucorreo@ejemplo.com.';
     if (datos.contrasena.length < 8) return 'La contraseña debe tener al menos 8 caracteres.';
     if (datos.contrasena !== datos.confirmar) return 'Las contraseñas no coinciden.';
-    if (!datos.terminos) return 'Necesitas aceptar los términos y condiciones.';
 
     return null;
 }
@@ -38,8 +40,7 @@ formulario.addEventListener('submit', evento => {
         telefono: formulario.telefono.value.trim(),
         ciudad: formulario.ciudad.value.trim(),
         contrasena: formulario.contrasena.value,
-        confirmar: formulario.confirmar.value,
-        terminos: formulario.terminos.checked
+        confirmar: formulario.confirmar.value
     };
 
     const problema = revisarFormulario(datos);
