@@ -573,6 +573,46 @@ a.enlace:hover {
     background-color: #8c5830;
 }
 
+
+/* Botones de administración */
+.acciones-admin {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.acciones-admin button {
+    flex: 1;
+    padding: 7px 5px;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-editar {
+    background-color: #d2b48c;
+    color: #3e2723;
+}
+
+.btn-editar:hover {
+    background-color: #c19a6b;
+    transform: translateY(-2px);
+}
+
+.btn-eliminar {
+    background-color: #9b4540;
+    color: #ffffff;
+}
+
+.btn-eliminar:hover {
+    background-color: #7e302c;
+    transform: translateY(-2px);
+}
+
+
 /* ---------------------------------------------------------
    AVISO (mensaje que aparece abajo a la derecha)
    --------------------------------------------------------- */
@@ -665,4 +705,42 @@ footer p {
         flex-basis: 100%;
         max-width: none;
     }
+}
+
+/* Acciones administrativas */
+.acciones-admin {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.acciones-admin button {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.editar {
+    background-color: #d2b48c;
+    color: #3e2723;
+}
+
+.editar:hover {
+    background-color: #c19a6b;
+    transform: translateY(-2px);
+}
+
+.eliminar {
+    background-color: #9b4540;
+    color: white;
+}
+
+.eliminar:hover {
+    background-color: #7e302c;
+    transform: translateY(-2px);
 }

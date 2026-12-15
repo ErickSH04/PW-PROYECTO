@@ -27,6 +27,8 @@ formulario.addEventListener('submit', async evento => {
     const identificador = formulario.identificador.value.trim();
     const contrasena = formulario.contrasena.value;
 
+    const recordar = formulario.querySelector('[name="recordar"]').checked;
+
     // Validar que los campos no estén vacíos
     if (identificador === '' || contrasena === '') {
         mostrarMensaje(
@@ -61,10 +63,20 @@ formulario.addEventListener('submit', async evento => {
             return;
         }
 
-        // Guardar el token y los datos del usuario
-        localStorage.setItem(CLAVE_TOKEN, datos.token);
+        // Seleccionar dónde guardar la sesión
+        const almacenamiento = recordar ? localStorage : sessionStorage;
 
-        localStorage.setItem(
+        // Limpiar sesiones anteriores
+        localStorage.removeItem(CLAVE_TOKEN);
+        localStorage.removeItem(CLAVE_USUARIO);
+
+        sessionStorage.removeItem(CLAVE_TOKEN);
+        sessionStorage.removeItem(CLAVE_USUARIO);
+
+        // Guardar el token y los datos del usuario
+        almacenamiento.setItem(CLAVE_TOKEN, datos.token);
+
+        almacenamiento.setItem(
             CLAVE_USUARIO,
             JSON.stringify(datos.usuario)
         );

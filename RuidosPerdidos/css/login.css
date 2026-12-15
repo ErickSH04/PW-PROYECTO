@@ -445,3 +445,7 @@ input::-ms-clear {
     width: 20px;
     height: 20px;
 }
+
+.boton-secundario {
+    margin-top: 12px;
+}

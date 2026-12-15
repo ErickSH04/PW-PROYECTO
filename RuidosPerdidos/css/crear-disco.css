@@ -1,0 +1,303 @@
+
+/* =========================================================
+   RUIDOS PERDIDOS - Crear disco
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: burlywood;
+    color: #3e2723;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Barra superior */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #5c4033;
+    padding: 15px 30px;
+    color: blanchedalmond;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.logo-disco {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #d2b48c 0 18%, #1b1b1b 19% 100%);
+    box-shadow: 0 0 0 2px #3e2a20;
+}
+
+.logo-nombre {
+    color: blanchedalmond;
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.navbar > a:last-child {
+    color: blanchedalmond;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Tarjeta principal */
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.tarjeta {
+    display: flex;
+    width: 100%;
+    max-width: 1100px;
+    background-color: #faebd7;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Panel izquierdo */
+
+.lado-disco {
+    flex: 0.8;
+    background-color: #5c4033;
+    color: blanchedalmond;
+    padding: 45px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.lado-disco h2 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.lado-disco p {
+    color: #f5deb3;
+    line-height: 1.6;
+}
+
+/* Vinilo animado */
+
+.vinilo {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 25px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #faebd7 0 4%, #8c5830 5% 22%, transparent 23%),
+        repeating-radial-gradient(circle, #1b1b1b 0 3px, #2a2a2a 4px 6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    animation: girar 6s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Panel del formulario */
+
+.lado-form {
+    flex: 1.4;
+    padding: 40px;
+}
+
+.lado-form h1 {
+    color: #4a3319;
+    border-bottom: 3px solid #d2b48c;
+    padding-bottom: 8px;
+    margin: 0 0 8px;
+    font-size: 1.7rem;
+}
+
+.subtitulo {
+    color: #6d4c41;
+    margin-bottom: 25px;
+}
+
+/* Campos */
+
+.campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    align-items: start;
+}
+
+.campo {
+    min-width: 0;
+    margin-bottom: 18px;
+}
+
+.campo label {
+    display: block;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #4a3319;
+    margin-bottom: 6px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d2b48c;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-size: 1rem;
+    color: #3e2723;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: #8c5830;
+    box-shadow: 0 0 0 3px rgba(140, 88, 48, 0.2);
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+/* Checkbox */
+
+.campo-completo input[type="checkbox"] {
+    width: auto;
+    margin-right: 6px;
+    accent-color: #8c5830;
+}
+
+/* Mensajes */
+
+.mensaje {
+    margin: 0 0 18px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.mensaje[hidden] {
+    display: none;
+}
+
+.mensaje.error {
+    background-color: #f8d7d0;
+    color: #7a2318;
+}
+
+.mensaje.info {
+    background-color: #f5deb3;
+    color: #4a3319;
+}
+
+/* Botón */
+
+.boton {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #8c5830;
+    border-radius: 6px;
+    background-color: #8c5830;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.boton:hover {
+    background-color: #a0683c;
+}
+
+/* Pie de página */
+
+footer {
+    text-align: center;
+    padding: 18px;
+    background-color: #5c4033;
+    color: #f5deb3;
+    font-size: 0.85rem;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Diseño adaptable para mi patrón */
+
+@media (max-width: 760px) {
+    .tarjeta {
+        flex-direction: column;
+    }
+
+    .lado-disco {
+        padding: 30px 25px;
+    }
+
+    .lado-form {
+        padding: 30px 25px;
+    }
+
+    main {
+        align-items: flex-start;
+        padding: 25px 15px;
+    }
+}
+
+@media (max-width: 500px) {
+    .campos {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-completo {
+        grid-column: auto;
+    }
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .logo-nombre {
+        font-size: 1.2rem;
+    }
+}
+
+[hidden] {
+    display: none !important;
+}

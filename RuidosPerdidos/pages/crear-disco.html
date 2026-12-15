@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruidos Perdidos - Crear disco</title>
+
+    <link rel="stylesheet" href="../css/crear-disco.css">
+
+    <script src="../js/comun.js" defer></script>
+    <script src="../js/crear-disco.js" defer></script>
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="menu.html" class="logo">
+            <span class="logo-disco"></span>
+            <span class="logo-nombre">Ruidos Perdidos</span>
+        </a>
+
+        <a href="menu.html">Volver al inicio</a>
+    </header>
+
+    <main>
+        <section class="tarjeta" hidden>
+
+           
+            <div class="lado-disco">
+                <div class="vinilo"></div>
+
+                <h2>Panel de administración</h2>
+
+                <p>Agrega nuevos discos al catálogo de Ruidos Perdidos.</p>
+            </div>
+
+
+            <div class="lado-form" >
+
+                <h1>Registrar nuevo disco</h1>
+
+                <p class="subtitulo">
+                    Completa los datos para agregar un disco a la tienda.
+                </p>
+
+
+                <form id="form-disco">
+
+                    <div class="campos">
+
+                        <div class="campo">
+                            <label for="nombre">Nombre del disco</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Ej. Un Verano Sin Ti" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="artista">Artista</label>
+                            <input type="text" id="artista" name="artista" placeholder="Ej. Bad Bunny" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="añoLanzamiento">Año de lanzamiento</label>
+                            <input type="number" id="añoLanzamiento" name="añoLanzamiento" min="1900" max="2026"
+                                required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="genero">Género musical</label>
+                            <input type="text" id="genero" name="genero" placeholder="Ej. Reggaetón" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="precio">Precio ($)</label>
+                            <input type="number" id="precio" name="precio" min="0" step="0.01" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="stock">Existencias</label>
+                            <input type="number" id="stock" name="stock" min="0" value="0">
+                        </div>
+
+                        <div class="campo">
+                            <label for="formato">Formato</label>
+                            <select id="formato" name="formato">
+                                <option value="Vinilo">Vinilo</option>
+                                <option value="CD">CD</option>
+                                <option value="Casete">Casete</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="estado">Estado</label>
+                            <select id="estado" name="estado">
+                                <option value="Nuevo">Nuevo</option>
+                                <option value="Usado">Usado</option>
+                            </select>
+                        </div>
+
+                        <div class="campo campo-completo">
+                            <label for="portada">URL de la portada</label>
+                            <input type="url" id="portada" name="portada" placeholder="https://ejemplo.com/portada.jpg">
+                        </div>
+
+                        <div class="campo campo-completo">
+                            <label for="descripcion">Descripción</label>
+                            <textarea id="descripcion" name="descripcion" rows="3"></textarea>
+                        </div>
+
+                        <div class="campo campo-completo">
+                            <label for="historia">Historia del disco</label>
+                            <textarea id="historia" name="historia" rows="3"></textarea>
+                        </div>
+
+                        <div class="campo campo-completo">
+                            <label>
+                                <input type="checkbox" name="novedad" id="novedad">
+                                Marcar como novedad
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <p id="mensaje" class="mensaje" hidden></p>
+
+                    <button type="submit" class="boton">
+                        Registrar disco
+                    </button>
+
+                </form>
+
+
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Ruidos Perdidos · Tienda de discos</p>
+    </footer>
+
+</body>
+
+</html>

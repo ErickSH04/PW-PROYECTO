@@ -17,6 +17,13 @@ if (usuario && usuario.nombre) {
     saludo.textContent = `Hola, ${usuario.nombre} 👋`;
 }
 
+// pal admin solamente
+const enlaceCrearDisco = document.querySelector('#crear-disco');
+
+if (usuario && usuario.rol === 'Administrador') {
+    enlaceCrearDisco.hidden = false;
+}
+
 // Un mismo álbum puede estar varias veces (vinilo, CD, usado...): se deja solo el primero
 function sinRepetir(discos) {
     const vistos = new Set();

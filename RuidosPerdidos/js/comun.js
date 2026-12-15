@@ -66,9 +66,14 @@ async function obtenerHistoria(id) {
 
 /* ---------- Usuario ---------- */
 
+function leerDatoSesion(clave) {
+    return localStorage.getItem(clave) ||
+        sessionStorage.getItem(clave);
+}
+
 function leerUsuario() {
     try {
-        return JSON.parse(localStorage.getItem(CLAVE_USUARIO));
+        return JSON.parse(leerDatoSesion(CLAVE_USUARIO));
     } catch (error) {
         return null;
     }
@@ -93,12 +98,15 @@ function pintarUsuario() {
 /* ---------- Sesión y peticiones con token ---------- */
 
 function leerToken() {
-    return localStorage.getItem(CLAVE_TOKEN);
+    return leerDatoSesion(CLAVE_TOKEN);
 }
 
 function cerrarSesion() {
     localStorage.removeItem(CLAVE_USUARIO);
     localStorage.removeItem(CLAVE_TOKEN);
+
+    sessionStorage.removeItem(CLAVE_USUARIO);
+    sessionStorage.removeItem(CLAVE_TOKEN);
 }
 
 // Avisa y, después de un momento, lleva a la pantalla de inicio de sesión
@@ -248,6 +256,69 @@ function crearTarjetaDisco(disco) {
     tarjeta.querySelector('.agregar').addEventListener('click', () => {
         agregarAlCarrito(disco);
     });
+
+    // Mostrar opción de edición únicamente al administrador
+    const usuario = leerUsuario();
+
+    if (usuario && usuario.rol === 'Administrador') {
+        const botonEditar = document.createElement('button');
+
+        botonEditar.type = 'button';
+        botonEditar.textContent = 'Editar';
+        botonEditar.className = 'editar';
+
+        botonEditar.addEventListener('click', () => {
+            window.location.href = `crear-disco.html?id=${disco._id}`;
+        });
+
+        const botonEliminar = document.createElement('button');
+
+        botonEliminar.type = 'button';
+        botonEliminar.textContent = 'Eliminar';
+        botonEliminar.className = 'eliminar';
+
+        botonEliminar.addEventListener('click', async () => {
+
+            const confirmar = confirm(
+                `¿Estás seguro de que deseas eliminar "${disco.nombre}"?`
+            );
+
+            if (!confirmar) return;
+
+            try {
+                const { ok, status, datos } = await pedirConSesion(
+                    `/discos/${disco._id}`,
+                    { method: 'DELETE' }
+                );
+
+                if (status === 401) {
+                    cerrarSesion();
+                    irAlLogin('Tu sesión terminó. Vuelve a iniciar sesión.');
+                    return;
+                }
+
+                if (!ok) {
+                    mostrarAviso(datos.mensaje || 'No se pudo eliminar el disco.');
+                    return;
+                }
+
+                tarjeta.remove();
+                mostrarAviso('Disco eliminado correctamente.');
+
+            } catch (error) {
+                console.error('Error al eliminar:', error);
+                mostrarAviso('No se pudo conectar con el servidor.');
+            }
+        });
+
+        const accionesAdmin = document.createElement('div');
+        accionesAdmin.className = 'acciones-admin';
+
+        accionesAdmin.appendChild(botonEditar);
+        accionesAdmin.appendChild(botonEliminar);
+
+        tarjeta.querySelector('.info').appendChild(accionesAdmin);
+    }
 
     return tarjeta;
 }

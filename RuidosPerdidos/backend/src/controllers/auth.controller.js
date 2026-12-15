@@ -4,6 +4,7 @@
 const Usuario = require('../models/usuario.js');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const { enviarCorreoBienvenida } = require('../services/correo.service');
 
 // Registrar un nuevo usuario
 const registrarUsuario = async (req, res) => {
@@ -71,6 +72,13 @@ const registrarUsuario = async (req, res) => {
 
         // Guardar el usuario en MongoDB
         const usuarioCreado = await Usuario.create(datosUsuario);
+
+        // Enviar correo de bienvenida
+        try {
+            await enviarCorreoBienvenida(usuarioCreado);
+        } catch (error) {
+            console.error('Error al enviar correo de bienvenida:', error.message);
+        }
 
         return res.status(201).json({
             mensaje: 'Usuario creado con éxito.',
