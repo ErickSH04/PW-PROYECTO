@@ -10,18 +10,28 @@ const lista = document.querySelector('#lista-carrito');
 const resumen = document.querySelector('#resumen');
 
 let discos = [];
+let carrito = { productos: [] };   // lo que responde GET /api/carrito
 
-// Junta lo que hay en el carrito ({id, cantidad}) con los datos de cada disco de la API.
-// Si un disco ya no existe (lo borraron, o es de antes de usar MongoDB) se saca del carrito.
+// Junta lo que hay en el carrito de MongoDB ({ discoId, cantidad }) con los datos de cada disco
 function obtenerArticulos() {
-    const carrito = leerCarrito();
-    const validos = carrito.filter(item => discos.some(d => d._id === item.id));
+    return carrito.productos
+        .map(p => ({ id: p.discoId, cantidad: p.cantidad, disco: discos.find(d => d._id === p.discoId) }))
+        .filter(articulo => articulo.disco);
+}
 
-    if (validos.length !== carrito.length) {
-        guardarCarrito(validos);
+// Guarda la respuesta de la API y vuelve a pintar
+function usarCarrito(datos) {
+    carrito = datos;
+    actualizarContador(datos.totalArticulos);
+    pintarCarrito();
+}
+
+function avisarError(error) {
+    if (error.sinSesion) {
+        pedirInicioSesion(error.message);
+    } else {
+        mostrarAviso(error.message);
     }
-
-    return validos.map(item => ({ ...item, disco: discos.find(d => d._id === item.id) }));
 }
 
 function crearFila(articulo) {
@@ -93,27 +103,34 @@ function pintarVacio() {
     `;
 }
 
-function cambiarCantidad(id, cambio) {
-    const carrito = leerCarrito();
-    const item = carrito.find(i => i.id === id);
-    const disco = discos.find(d => d._id === id);
+// PUT /api/carrito/:discoId
+async function cambiarCantidad(id, cambio) {
+    const articulo = obtenerArticulos().find(a => a.id === id);
+    const cantidad = Math.min(Math.max(articulo.cantidad + cambio, 1), articulo.disco.stock);
 
-    item.cantidad = Math.min(Math.max(item.cantidad + cambio, 1), disco.stock);
-    guardarCarrito(carrito);
-    pintarCarrito();
+    try {
+        usarCarrito(await peticionCarrito('PUT', '/' + id, { cantidad }));
+    } catch (error) {
+        avisarError(error);
+    }
 }
 
-function quitarDelCarrito(id) {
+// DELETE /api/carrito/:discoId
+async function quitarDelCarrito(id) {
     const disco = discos.find(d => d._id === id);
-    guardarCarrito(leerCarrito().filter(i => i.id !== id));
-    pintarCarrito();
-    mostrarAviso(`Se quitó "${disco.nombre}" del carrito`);
+
+    try {
+        usarCarrito(await peticionCarrito('DELETE', '/' + id));
+        mostrarAviso(`Se quitó "${disco.nombre}" del carrito`);
+    } catch (error) {
+        avisarError(error);
+    }
 }
 
 // Manda el carrito al servidor: ahí se resta el stock y se guarda el pedido
 async function finalizarCompra() {
     const boton = document.querySelector('#finalizar');
-    const articulos = leerCarrito().map(({ id, cantidad }) => ({ id, cantidad }));
+    const articulos = obtenerArticulos().map(({ id, cantidad }) => ({ id, cantidad }));
     const usuario = leerUsuario();   // la BD pide saber quién compra
 
     boton.disabled = true;
@@ -132,7 +149,9 @@ async function finalizarCompra() {
             return;
         }
 
-        guardarCarrito([]);
+        // El backend marca el carrito como "completado"; el siguiente empieza vacío
+        carrito = { productos: [] };
+        actualizarContador(0);
         mostrarConfirmacion(datos.pedido.numero);
     } catch (error) {
         console.error(error);
@@ -181,11 +200,28 @@ document.querySelector('#finalizar').addEventListener('click', finalizarCompra);
 
 /* ---------- Inicio ---------- */
 async function iniciarCarrito() {
+    if (!leerToken()) {
+        resumen.hidden = true;
+        lista.innerHTML = `
+            <div class="vacio">
+                <div class="vinilo-vacio"></div>
+                <h2>Inicia sesión para ver tu carrito</h2>
+                <p>Tu carrito se guarda en tu cuenta, así lo encuentras en cualquier computadora.</p>
+                <a href="login.html" class="boton">Iniciar sesión</a>
+            </div>
+        `;
+        return;
+    }
+
     try {
         discos = await obtenerDiscos();
-        pintarCarrito();
+        usarCarrito(await peticionCarrito());
     } catch (error) {
-        mostrarError(lista, error);
+        if (error.sinSesion) {
+            pedirInicioSesion(error.message);
+        } else {
+            mostrarError(lista, error);
+        }
     }
 }
 

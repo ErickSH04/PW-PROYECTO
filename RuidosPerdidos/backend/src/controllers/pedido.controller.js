@@ -2,6 +2,7 @@
 const mongoose = require('mongoose');
 const Disco = require('../models/disco');
 const Pedido = require('../models/pedido');
+const Carrito = require('../models/carrito');
 
 // Mismas reglas de envío que muestra el carrito (js/carrito.js)
 const ENVIO_GRATIS_DESDE = 999;
@@ -117,6 +118,9 @@ const crearPedido = async (req, res) => {
             envio,
             total: subtotal + envio
         });
+
+        // El carrito ya se compró: queda como "completado" y el siguiente empieza vacío
+        await Carrito.updateOne({ usuarioId, estado: 'activo' }, { estado: 'completado' });
 
         res.status(201).json({
             mensaje: 'Compra realizada con éxito',
