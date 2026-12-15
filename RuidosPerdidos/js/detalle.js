@@ -120,7 +120,7 @@ botonAgregar.addEventListener('click', () => {
 /* ---------- Inicio ---------- */
 async function iniciarDetalle() {
     try {
-        // GET /api/discos/:id → null si no existe
+        // GET /api/detalle/:id → null si no existe
         discoActual = idDisco ? await obtenerDisco(idDisco) : null;
 
         if (!discoActual) {

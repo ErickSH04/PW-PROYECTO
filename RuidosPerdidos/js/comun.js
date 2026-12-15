@@ -22,9 +22,9 @@ async function obtenerDiscos() {
     return await respuesta.json();
 }
 
-// GET /api/discos/:id → un solo disco, o null si no existe (404) o el id no es válido (400)
+// GET /api/detalle/:id → un solo disco, o null si no existe (404) o el id no es válido (400)
 async function obtenerDisco(id) {
-    const respuesta = await fetch(`${URL_API}/discos/${encodeURIComponent(id)}`);
+    const respuesta = await fetch(`${URL_API}/detalle/${encodeURIComponent(id)}`);
 
     if (respuesta.status === 404 || respuesta.status === 400) {
         return null;
