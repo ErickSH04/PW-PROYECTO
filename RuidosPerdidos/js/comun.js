@@ -1,8 +1,3 @@
-/* =========================================================
-   LA TORNAMESA - Funciones que comparten varias pantallas
-   (menú, catálogo, detalle y carrito)
-   ========================================================= */
-
 const CLAVE_CARRITO = 'tornamesa_carrito';
 const CLAVE_USUARIO = 'tornamesa_usuario';
 
@@ -20,8 +15,6 @@ async function obtenerDiscos() {
 
     return await respuesta.json();
 }
-
-/* ---------- Usuario ---------- */
 
 function leerUsuario() {
     try {
@@ -47,10 +40,6 @@ function pintarUsuario() {
         });
     }
 }
-
-/* ---------- Carrito ----------
-   El carrito es un arreglo de objetos: [{ id: 1, cantidad: 2 }, ...]
-   y se guarda en el navegador (localStorage). */
 
 function leerCarrito() {
     try {

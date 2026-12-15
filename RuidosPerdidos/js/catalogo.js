@@ -1,8 +1,3 @@
-/* =========================================================
-   LA TORNAMESA - catalogo.js
-   Filtros, búsqueda y orden del catálogo
-   ========================================================= */
-
 const formulario = document.querySelector('#filtros');
 const contenedor = document.querySelector('#resultados');
 const textoTotal = document.querySelector('#total-resultados');

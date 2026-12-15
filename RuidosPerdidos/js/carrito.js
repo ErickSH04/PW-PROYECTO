@@ -1,8 +1,3 @@
-/* =========================================================
-   LA TORNAMESA - carrito.js
-   Lista del carrito, cantidades, totales y finalizar compra
-   ========================================================= */
-
 const ENVIO_GRATIS_DESDE = 999;
 const COSTO_ENVIO = 99;
 

@@ -1,7 +1,3 @@
-/* =========================================================
-   LA TORNAMESA - detalle.js
-   Muestra el disco que viene en la URL: detalle.html?id=3
-   ========================================================= */
 
 const parametros = new URLSearchParams(window.location.search);
 const idDisco = Number(parametros.get('id'));
@@ -83,7 +79,6 @@ function mostrarNoEncontrado() {
     `;
 }
 
-/* ---------- Eventos ---------- */
 botonMenos.addEventListener('click', () => {
     if (cantidad > 1) {
         cantidad--;
