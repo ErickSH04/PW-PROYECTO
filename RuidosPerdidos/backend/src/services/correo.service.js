@@ -8,6 +8,16 @@ const transporter = nodemailer.createTransport({
     }
 });
 
+async function verificarCorreo() {
+    try {
+        await transporter.verify();
+        console.log('Conexión SMTP establecida correctamente.');
+    } catch (error) {
+        console.error('Error de conexión SMTP:', error);
+    }
+}
+
+
 async function enviarCorreoBienvenida(usuario) {
     await transporter.sendMail({
         from: `"Ruidos Perdidos" <${process.env.CORREO_USUARIO}>`,
@@ -27,4 +37,32 @@ El equipo de Ruidos Perdidos.
     });
 }
 
-module.exports = { enviarCorreoBienvenida };
+let correoEnviado = true;
+
+try {
+    await enviarCorreoBienvenida(usuarioCreado);
+} catch (error) {
+    correoEnviado = false;
+
+    console.error('Error al enviar correo:', {
+        message: error.message,
+        code: error.code,
+        response: error.response
+    });
+}
+
+return res.status(201).json({
+    mensaje: correoEnviado
+        ? 'Usuario creado y correo enviado correctamente.'
+        : 'Usuario creado, pero no fue posible enviar el correo.',
+    correoEnviado,
+    usuario: {
+        id: usuarioCreado._id,
+        nombreUsuario: usuarioCreado.nombreUsuario
+    }
+});
+
+module.exports = {
+    enviarCorreoBienvenida,
+    verificarCorreo
+};
