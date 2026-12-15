@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ruidos Perdidos - Crear cuenta</title>
+
     <link rel="stylesheet" href="../css/registro.css">
-    <script src="../js/contrasena.js" defer></script>
     <script src="../js/registro.js" defer></script>
 </head>
+
 <body>
 
     <header class="navbar">
@@ -21,11 +23,12 @@
     <main>
         <div class="tarjeta">
 
-            <!-- Lado izquierdo: ventajas de tener cuenta -->
             <aside class="lado-disco">
                 <div class="vinilo"></div>
+
                 <h2>Únete a Ruidos Perdidos</h2>
-                <p>Crea tu cuenta gratis y empieza a armar tu colección.</p>
+                <p>Crea tu cuenta y empieza a armar tu colección.</p>
+
                 <ul class="ventajas">
                     <li>Guarda tu carrito y compra más rápido</li>
                     <li>Envío gratis en compras desde $999</li>
@@ -33,54 +36,76 @@
                 </ul>
             </aside>
 
-            <!-- Lado derecho: formulario -->
             <section class="lado-form">
+
                 <h1>Crear cuenta</h1>
-                <p class="subtitulo">Solo te toma un minuto.</p>
+                <p class="subtitulo">Completa tus datos para registrarte.</p>
 
                 <form id="form-registro" novalidate>
+
                     <div class="campos">
+
                         <div class="campo">
                             <label for="nombre">Nombre</label>
                             <input type="text" id="nombre" name="nombre" placeholder="Daniel" autocomplete="given-name">
                         </div>
+
                         <div class="campo">
-                            <label for="apellidos">Apellidos</label>
-                            <input type="text" id="apellidos" name="apellidos" placeholder="Pérez López" autocomplete="family-name">
+                            <label for="apellido1">Primer apellido</label>
+                            <input type="text" id="apellido1" name="apellido1" placeholder="Pérez"
+                                autocomplete="family-name">
                         </div>
+
+                        <div class="campo">
+                            <label for="apellido2">Segundo apellido</label>
+                            <input type="text" id="apellido2" name="apellido2" placeholder="López">
+                        </div>
+
+                        <div class="campo">
+                            <label for="nombreUsuario">Nombre de usuario</label>
+                            <input type="text" id="nombreUsuario" name="nombreUsuario" placeholder="Ej. DanielP01"
+                                autocomplete="username" minlength="4" required>
+                            <small>Este será tu identificador para iniciar sesión.</small>
+                        </div>
+
                         <div class="campo campo-completo">
                             <label for="correo">Correo electrónico</label>
-                            <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com" autocomplete="email">
+                            <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com"
+                                autocomplete="email">
                         </div>
-                        <div class="campo">
-                            <label for="telefono">Teléfono</label>
-                            <input type="tel" id="telefono" name="telefono" placeholder="81 1234 5678" autocomplete="tel">
-                        </div>
-                        <div class="campo">
-                            <label for="ciudad">Ciudad</label>
-                            <input type="text" id="ciudad" name="ciudad" placeholder="Monterrey" autocomplete="address-level2">
-                        </div>
+
                         <div class="campo">
                             <label for="contrasena">Contraseña</label>
-                            <input type="password" id="contrasena" name="contrasena" placeholder="••••••••" autocomplete="new-password">
+                            <input type="password" id="contrasena" name="contrasena" placeholder="••••••••"
+                                autocomplete="new-password">
                         </div>
+
                         <div class="campo">
                             <label for="confirmar">Confirmar contraseña</label>
-                            <input type="password" id="confirmar" name="confirmar" placeholder="••••••••" autocomplete="new-password">
+                            <input type="password" id="confirmar" name="confirmar" placeholder="••••••••"
+                                autocomplete="new-password">
                         </div>
+
                     </div>
-                    <small class="ayuda">La contraseña debe tener al menos 8 caracteres.</small>
+
+                    <small class="ayuda">
+                        La contraseña debe tener al menos 8 caracteres.
+                    </small>
 
                     <p class="mensaje" id="mensaje" role="alert" hidden></p>
 
-                    <button type="submit" class="boton">Crear cuenta</button>
+                    <button type="submit" class="boton">
+                        Crear cuenta
+                    </button>
+
                 </form>
 
                 <p class="pie-form">
-                    ¿Ya tienes cuenta? <a href="login.html" class="enlace">Inicia sesión</a>
+                    ¿Ya tienes cuenta?
+                    <a href="login.html" class="enlace">Inicia sesión</a>
                 </p>
-            </section>
 
+            </section>
         </div>
     </main>
 
@@ -89,4 +114,5 @@
     </footer>
 
 </body>
+
 </html>

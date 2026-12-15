@@ -1,65 +1,105 @@
+
 /* =========================================================
    RUIDOS PERDIDOS - login.js
    ========================================================= */
 
-const CLAVE_USUARIO = 'tornamesa_usuario';
+// Claves para guardar la sesión en localStorage
+const CLAVE_USUARIO = 'ruidos_perdidos_usuario';
+const CLAVE_TOKEN = 'ruidos_perdidos_token';
 
-// Algo + @ + algo + . + algo, sin espacios (la misma regla que usa la base de datos)
-const FORMATO_CORREO = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-
+// Elementos del formulario
 const formulario = document.querySelector('#form-login');
 const mensaje = document.querySelector('#mensaje');
 const enlaceOlvide = document.querySelector('#olvide');
 
+// Función para mostrar mensajes al usuario
 function mostrarMensaje(texto, tipo) {
     mensaje.textContent = texto;
-    mensaje.className = 'mensaje ' + tipo;   // 'error' o 'info'
+    mensaje.className = 'mensaje ' + tipo;
     mensaje.hidden = false;
 }
 
-// "daniel.perez@gmail.com" -> "Daniel"
-function nombreDesdeCorreo(correo) {
-    const parte = correo.split('@')[0].split(/[._-]/)[0];
-    return parte.charAt(0).toUpperCase() + parte.slice(1);
-}
+// Inicio de sesión
+formulario.addEventListener('submit', async evento => {
+    evento.preventDefault();
 
-formulario.addEventListener('submit', evento => {
-    evento.preventDefault();   // evita que la página se recargue
-
-    const correo = formulario.correo.value.trim();
+    // Obtener los datos del formulario
+    const identificador = formulario.identificador.value.trim();
     const contrasena = formulario.contrasena.value;
 
-    if (correo === '' || contrasena === '') {
-        mostrarMensaje('Escribe tu correo y tu contraseña para entrar.', 'error');
+    // Validar que los campos no estén vacíos
+    if (identificador === '' || contrasena === '') {
+        mostrarMensaje(
+            'Escribe tu correo o nombre de usuario y contraseña.',
+            'error'
+        );
         return;
     }
 
-    if (!FORMATO_CORREO.test(correo)) {
-        mostrarMensaje('Escribe un correo válido, por ejemplo tucorreo@ejemplo.com.', 'error');
-        return;
-    }
-
-    // Si ya se había registrado con ese correo, usamos su nombre
-    let guardado = null;
     try {
-        guardado = JSON.parse(localStorage.getItem(CLAVE_USUARIO));
-    } catch (error) { /* sin usuario guardado */ }
+        // Enviar los datos al backend
+        const respuesta = await fetch('http://localhost:3000/api/auth/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                identificador: identificador,
+                pass: contrasena
+            })
+        });
 
-    const nombre = guardado && guardado.correo === correo
-        ? guardado.nombre
-        : nombreDesdeCorreo(correo);
+        // Obtener la respuesta del servidor
+        const datos = await respuesta.json();
 
-    localStorage.setItem(CLAVE_USUARIO, JSON.stringify({ nombre, correo }));
-    window.location.href = 'menu.html';
+        // Comprobar si el inicio de sesión falló
+        if (!respuesta.ok) {
+            mostrarMensaje(
+                datos.mensaje || 'No fue posible iniciar sesión.',
+                'error'
+            );
+            return;
+        }
+
+        // Guardar el token y los datos del usuario
+        localStorage.setItem(CLAVE_TOKEN, datos.token);
+
+        localStorage.setItem(
+            CLAVE_USUARIO,
+            JSON.stringify(datos.usuario)
+        );
+
+        // Mostrar mensaje de éxito
+        mostrarMensaje('Inicio de sesión exitoso.', 'info');
+
+        // Redirigir al menú principal
+        window.location.href = 'menu.html';
+
+    } catch (error) {
+        console.error('Error al iniciar sesión:', error);
+
+        mostrarMensaje(
+            'No se pudo conectar con el servidor. Intenta nuevamente.',
+            'error'
+        );
+    }
 });
 
+// Enlace de recuperación de contraseña
 enlaceOlvide.addEventListener('click', evento => {
     evento.preventDefault();
-    const correo = formulario.correo.value.trim();
 
-    if (correo === '') {
-        mostrarMensaje('Escribe tu correo arriba y te mandamos un enlace para recuperar tu contraseña.', 'info');
+    const identificador = formulario.identificador.value.trim();
+
+    if (identificador === '') {
+        mostrarMensaje(
+            'Escribe tu correo para solicitar la recuperación de contraseña.',
+            'info'
+        );
     } else {
-        mostrarMensaje(`Te enviamos un enlace a ${correo} para recuperar tu contraseña.`, 'info');
+        mostrarMensaje(
+            'La recuperación de contraseña todavía no está disponible.',
+            'info'
+        );
     }
 });
