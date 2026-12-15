@@ -1,9 +1,3 @@
-/* =========================================================
-   RUIDOS PERDIDOS - detalle.js
-   Muestra el disco que viene en la URL: detalle.html?id=6b1eff59...
-   (el id es el _id del disco en MongoDB)
-   ========================================================= */
-
 const parametros = new URLSearchParams(window.location.search);
 const idDisco = parametros.get('id');
 
@@ -85,6 +79,29 @@ function pintarSimilares(disco, discos) {
     similares.forEach(d => contenedor.appendChild(crearTarjetaDisco(d)));
 }
 
+// Si el disco de la tienda también es una pieza del museo (discos.json),
+// se muestra el recuadro que lleva a su historia completa
+async function pintarAvisoMuseo(disco) {
+    const normalizar = texto => (texto || '').trim().toLowerCase();
+
+    try {
+        const piezas = await obtenerPiezasMuseo();
+        const pieza = piezas.find(p =>
+            p.historia &&
+            normalizar(p.titulo) === normalizar(disco.nombre) &&
+            normalizar(p.artista) === normalizar(disco.artista)
+        );
+
+        if (pieza) {
+            const aviso = document.querySelector('#aviso-museo');
+            aviso.href = `historia-disco.html?id=${pieza.id}`;
+            aviso.hidden = false;
+        }
+    } catch (error) {
+        console.error(error);   // si el museo no carga, el detalle se sigue viendo igual
+    }
+}
+
 function mostrarNoEncontrado() {
     document.querySelector('#miga-titulo').textContent = 'No encontrado';
     document.querySelector('#seccion-similares').remove();
@@ -129,6 +146,7 @@ async function iniciarDetalle() {
         }
 
         pintarDetalle(discoActual);
+        pintarAvisoMuseo(discoActual);
 
         // GET /api/discos → para elegir los discos similares
         const discos = await obtenerDiscos();
