@@ -6,9 +6,6 @@
 const ENVIO_GRATIS_DESDE = 999;
 const COSTO_ENVIO = 99;
 
-// Dirección del backend (carpeta backend/, se arranca con "npm run dev")
-const URL_PEDIDOS = 'http://localhost:3000/api/pedidos';
-
 const lista = document.querySelector('#lista-carrito');
 const resumen = document.querySelector('#resumen');
 
@@ -111,15 +108,16 @@ function quitarDelCarrito(id) {
 async function finalizarCompra() {
     const boton = document.querySelector('#finalizar');
     const articulos = leerCarrito().map(({ id, cantidad }) => ({ id, cantidad }));
+    const usuario = leerUsuario();   // la BD pide saber quién compra
 
     boton.disabled = true;
     boton.textContent = 'Procesando...';
 
     try {
-        const respuesta = await fetch(URL_PEDIDOS, {
+        const respuesta = await fetch(URL_API + '/pedidos', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ articulos })
+            body: JSON.stringify({ correo: usuario ? usuario.correo : '', articulos })
         });
         const datos = await respuesta.json();
 
@@ -165,7 +163,7 @@ lista.addEventListener('click', evento => {
     const boton = evento.target.closest('button[data-accion]');
     if (!boton) return;
 
-    const id = Number(boton.closest('.item-carrito').dataset.id);
+    const id = boton.closest('.item-carrito').dataset.id;
     const accion = boton.dataset.accion;
 
     if (accion === 'sumar') cambiarCantidad(id, 1);

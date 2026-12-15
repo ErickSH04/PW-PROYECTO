@@ -4,7 +4,7 @@
    ========================================================= */
 
 const parametros = new URLSearchParams(window.location.search);
-const idDisco = Number(parametros.get('id'));
+const idDisco = parametros.get('id');
 
 function pintarPieza(disco) {
     const historia = disco.historia;
@@ -47,7 +47,7 @@ function pintarPieza(disco) {
 
     // Si el disco también se vende, mostramos el recuadro para comprarlo
     if (disco.precio && disco.stock > 0) {
-        document.querySelector('#l-detalle').textContent = `${disco.formato} · ${disco.estado} · ${disco.sello}`;
+        document.querySelector('#l-detalle').textContent = [disco.formato, disco.estado, disco.sello].filter(Boolean).join(' · ');
         document.querySelector('#l-precio').textContent = formatoPrecio(disco.precio);
         document.querySelector('#ver-tienda').href = `detalle.html?id=${disco.id}`;
         document.querySelector('#agregar').addEventListener('click', () => agregarAlCarrito(disco));

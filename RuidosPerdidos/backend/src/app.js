@@ -1,6 +1,7 @@
 
 const express = require('express');
 const cors = require('cors');
+const discoRoutes = require('./routes/disco.routes');
 const pedidoRoutes = require('./routes/pedido.routes');
 const { rutaNoEncontrada, manejarErrores } = require('./middlewares/error.middleware');
 
@@ -18,6 +19,7 @@ app.get('/', (req, res) => {
 });
 
 // Rutas de la API
+app.use('/api/discos', discoRoutes);
 app.use('/api/pedidos', pedidoRoutes);
 
 // Errores (siempre al final)

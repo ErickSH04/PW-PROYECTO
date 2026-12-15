@@ -1,35 +1,41 @@
 
 const mongoose = require('mongoose');
 
-// Cada artículo guarda una copia del título y del precio al momento de la compra,
-// así el pedido no cambia aunque después cambie el disco.
-const articuloSchema = new mongoose.Schema(
+// Sigue el validador que tiene la colección "pedidos" en la BD:
+// usuarioId, productos, total, estado y fechaPedido son obligatorios.
+// Cada producto guarda una copia del nombre y del precio al momento de la compra.
+const productoSchema = new mongoose.Schema(
     {
-        disco: { type: Number, required: true },   // id del disco
-        titulo: { type: String, required: true },
-        artista: { type: String },
-        precio: { type: Number, required: true },
+        discoId: { type: mongoose.Schema.Types.ObjectId, ref: 'Disco', required: true },
+        nombre: { type: String, required: true },
+        artista: { type: String, required: true },
+        precio: { type: Number, required: true, min: 0 },
         cantidad: { type: Number, required: true, min: 1 },
-        subtotal: { type: Number, required: true }
+        subtotal: { type: Number, required: true, min: 0 }
     },
     { _id: false }
 );
 
 const pedidoSchema = new mongoose.Schema(
     {
-        numero: { type: String, required: true, unique: true },
-        articulos: {
-            type: [articuloSchema],
+        numero: { type: String, required: true },
+        usuarioId: { type: mongoose.Schema.Types.ObjectId, ref: 'Usuario', required: true },
+        productos: {
+            type: [productoSchema],
             validate: lista => lista.length > 0
         },
-        piezas: { type: Number, required: true },
-        subtotal: { type: Number, required: true },
-        envio: { type: Number, required: true },
-        total: { type: Number, required: true },
-        estado: { type: String, default: 'confirmado' }
+        subtotal: { type: Number, required: true, min: 0 },
+        envio: { type: Number, required: true, min: 0 },
+        total: { type: Number, required: true, min: 0 },
+        estado: {
+            type: String,
+            enum: ['pendiente', 'completado', 'cancelado'],
+            default: 'completado'
+        },
+        fechaPedido: { type: Date, default: Date.now }
     },
     {
-        timestamps: true,
+        collection: 'pedidos',
         versionKey: false
     }
 );

@@ -31,9 +31,7 @@ function crearPieza(disco) {
             <p class="pieza-artista">${disco.artista}</p>
             <p class="pieza-resumen">${disco.historia.resumen}</p>
             <ul class="pieza-datos">
-                <li>${datos['Sello']}</li>
-                <li>${datos['Grabado en']}</li>
-                <li>${disco.genero}</li>
+                ${Object.values(datos).map(dato => `<li>${dato}</li>`).join('')}
             </ul>
             <div class="pieza-botones">
                 <a href="historia-disco.html?id=${disco.id}" class="boton">Leer la historia</a>

@@ -8,17 +8,54 @@ const CLAVE_USUARIO = 'tornamesa_usuario';
 
 /* ---------- Datos ---------- */
 
-// Petición asíncrona: trae la lista de discos.
-// Cuando tengan la API (punto 7), solo cambian 'discos.json'
-// por la dirección de la API, por ejemplo 'http://localhost:3000/api/discos'.
+// Dirección del backend (carpeta backend/, se arranca con "npm run dev")
+const URL_API = 'http://localhost:3000/api';
+
+// Colores para la portada de respaldo (por si un disco no tiene imagen)
+const COLORES_PORTADA = [
+    ['#8c5830', '#3e2723'], ['#a0522d', '#d2b48c'], ['#5d4037', '#bcaaa4'],
+    ['#6d4c41', '#ffb74d'], ['#4e342e', '#a1887f'], ['#795548', '#ffe0b2']
+];
+
+// La BD usa otros nombres de campos que las páginas.
+// Aquí se traducen en un solo lugar: nombre -> titulo, _id -> id, etc.
+function adaptarDisco(disco, posicion) {
+    const historiaTexto = typeof disco.historia === 'string' ? disco.historia.trim() : '';
+
+    return {
+        ...disco,
+        id: disco._id,
+        titulo: disco.nombre,
+        anio: disco.añoLanzamiento,
+        formato: disco.formato || 'Vinilo',
+        estado: disco.estado || 'Nuevo',
+        novedad: disco.novedad !== undefined ? disco.novedad : true,
+        colores: disco.colores || COLORES_PORTADA[posicion % COLORES_PORTADA.length],
+        historia: historiaTexto
+            ? {
+                resumen: historiaTexto.split(/(?<=\.)\s/)[0],
+                texto: historiaTexto.split(/\n+/),
+                datos: {
+                    'Artista': disco.artista,
+                    'Año': disco.añoLanzamiento,
+                    'Género': disco.genero
+                },
+                curiosidad: disco.descripcion || ''
+            }
+            : null
+    };
+}
+
+// Petición asíncrona: trae la lista de discos desde la API (MongoDB)
 async function obtenerDiscos() {
-    const respuesta = await fetch('../data/discos.json');
+    const respuesta = await fetch(URL_API + '/discos');
 
     if (!respuesta.ok) {
         throw new Error('Error ' + respuesta.status + ' al cargar los discos');
     }
 
-    return await respuesta.json();
+    const discos = await respuesta.json();
+    return discos.map(adaptarDisco);
 }
 
 /* ---------- Usuario ---------- */
@@ -54,7 +91,9 @@ function pintarUsuario() {
 
 function leerCarrito() {
     try {
-        return JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
+        const carrito = JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
+        // Los ids ahora son los _id de MongoDB (texto). Se ignoran los del JSON viejo (números).
+        return carrito.filter(item => typeof item.id === 'string');
     } catch (error) {
         return [];
     }
@@ -170,8 +209,8 @@ function mostrarError(contenedor, error) {
     console.error(error);
     contenedor.innerHTML = `
         <p class="mensaje-vacio">
-            No se pudieron cargar los discos. Si abriste el archivo con doble clic,
-            ábrelo con <strong>Live Server</strong> en Visual Studio Code.
+            No se pudieron cargar los discos. Revisa que el backend esté corriendo
+            (<strong>npm run dev</strong> en la carpeta backend) y que abriste la página con <strong>Live Server</strong>.
         </p>
     `;
 }

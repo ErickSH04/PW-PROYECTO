@@ -4,7 +4,7 @@
    ========================================================= */
 
 const parametros = new URLSearchParams(window.location.search);
-const idDisco = Number(parametros.get('id'));
+const idDisco = parametros.get('id');
 
 const botonMenos = document.querySelector('#menos');
 const botonMas = document.querySelector('#mas');

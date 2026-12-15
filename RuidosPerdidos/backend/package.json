@@ -5,8 +5,7 @@
   "main": "src/servidor.js",
   "scripts": {
     "start": "node src/servidor.js",
-    "dev": "nodemon src/servidor.js",
-    "cargar-discos": "node src/scripts/cargarDiscos.js"
+    "dev": "nodemon src/servidor.js"
   },
   "keywords": [],
   "author": "",
