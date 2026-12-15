@@ -28,6 +28,11 @@ const manejarErrores = (error, req, res, next) => {
         return res.status(400).json({ mensaje: 'Los datos no cumplen las reglas de la base de datos' });
     }
 
+    // Errores que lanzan los controladores con su propio código (400, 401, 404, 409...)
+    if (error.status && error.status < 500) {
+        return res.status(error.status).json({ mensaje: error.message });
+    }
+
     console.error(error);
     res.status(500).json({ mensaje: 'Error interno del servidor' });
 };

@@ -5,6 +5,8 @@ const cors = require('cors');
 
 const discoRoutes = require('./routes/disco.routes');
 const detalleRoutes = require('./routes/detalle.routes');
+const pedidoRoutes = require('./routes/pedido.routes');
+const carritoRoutes = require('./routes/carrito.routes');
 const { rutaNoEncontrada, manejarErrores } = require('./middlewares/error.middleware');
 
 const app = express();
@@ -23,6 +25,8 @@ app.get('/', (req, res) => {
 // Rutas de la API
 app.use('/api/discos', discoRoutes);
 app.use('/api/detalle', detalleRoutes);
+app.use('/api/pedidos', pedidoRoutes);
+app.use('/api/carrito', carritoRoutes);
 
 // Frontend: el mismo servidor entrega las páginas de la tienda.
 // Abrir en el navegador: http://localhost:3000/pages/login.html
