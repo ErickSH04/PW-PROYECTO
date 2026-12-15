@@ -17,6 +17,26 @@ if (usuario && usuario.nombre) {
     saludo.textContent = `Hola, ${usuario.nombre} 👋`;
 }
 
+// Un mismo álbum puede estar varias veces (vinilo, CD, usado...): se deja solo el primero
+function sinRepetir(discos) {
+    const vistos = new Set();
+    return discos.filter(disco => {
+        const clave = `${disco.nombre}|${disco.artista}`.toLowerCase();
+        if (vistos.has(clave)) return false;
+        vistos.add(clave);
+        return true;
+    });
+}
+
+// El banner del "álbum del mes" lleva a la página de detalle de su vinilo
+function enlazarAlbumDelMes(discos) {
+    const album = discos.find(d => d.nombre === 'Un Verano Sin Ti' && d.formato === 'Vinilo')
+        || discos.find(d => d.nombre === 'Un Verano Sin Ti');
+    if (album) {
+        document.querySelector('#album-mes').href = `detalle.html?id=${album._id}`;
+    }
+}
+
 // Novedades: discos de la tienda (GET /api/discos), del más reciente al más antiguo.
 // Si ningún disco está marcado como novedad, se muestran los 8 más recientes.
 async function cargarNovedades() {
@@ -24,8 +44,10 @@ async function cargarNovedades() {
 
     try {
         const discos = await obtenerDiscos();
+        enlazarAlbumDelMes(discos);
+
         const marcados = discos.filter(disco => disco.novedad);
-        const novedades = (marcados.length > 0 ? marcados : discos)
+        const novedades = sinRepetir(marcados.length > 0 ? marcados : discos)
             .sort((a, b) => b.añoLanzamiento - a.añoLanzamiento)
             .slice(0, 8);
 

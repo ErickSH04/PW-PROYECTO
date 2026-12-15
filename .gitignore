@@ -1,0 +1,5 @@
+# Librerías que se instalan con "npm install" (nunca se suben)
+node_modules/
+
+# Contraseñas y llaves (la URI de MongoDB Atlas, JWT_SECRET...)
+.env
