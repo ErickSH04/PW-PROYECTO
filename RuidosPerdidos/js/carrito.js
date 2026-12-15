@@ -12,12 +12,22 @@ const resumen = document.querySelector('#resumen');
 let discos = [];
 
 // Junta lo que hay en el carrito ({id, cantidad}) con los datos de cada disco de la API.
-// Si un disco ya no existe (lo borraron, o es de antes de usar MongoDB) se saca del carrito.
+// Si un disco ya no existe (lo borraron, o es de antes de usar MongoDB) se saca del carrito,
+// y si ya no quedan tantas copias, la cantidad baja a las que hay en stock.
 function obtenerArticulos() {
     const carrito = leerCarrito();
     const validos = carrito.filter(item => discos.some(d => d._id === item.id));
+    let cambio = validos.length !== carrito.length;
 
-    if (validos.length !== carrito.length) {
+    validos.forEach(item => {
+        const disco = discos.find(d => d._id === item.id);
+        if (disco.stock > 0 && item.cantidad > disco.stock) {
+            item.cantidad = disco.stock;
+            cambio = true;
+        }
+    });
+
+    if (cambio) {
         guardarCarrito(validos);
     }
 
@@ -110,17 +120,18 @@ function quitarDelCarrito(id) {
     mostrarAviso(`Se quitó "${disco.nombre}" del carrito`);
 }
 
-// Manda el carrito al servidor: ahí se resta el stock y se guarda el pedido
+// POST /api/pedidos → el servidor resta el stock en MongoDB y guarda el pedido.
+// (La API de pedidos la hizo Edgar.)
 async function finalizarCompra() {
     const boton = document.querySelector('#finalizar');
     const articulos = leerCarrito().map(({ id, cantidad }) => ({ id, cantidad }));
-    const usuario = leerUsuario();   // la BD pide saber quién compra
+    const usuario = leerUsuario();   // la base de datos pide saber quién compra
 
     boton.disabled = true;
     boton.textContent = 'Procesando...';
 
     try {
-        const respuesta = await fetch(URL_API + '/pedidos', {
+        const respuesta = await fetch(`${URL_API}/pedidos`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ correo: usuario ? usuario.correo : '', articulos })
@@ -128,7 +139,12 @@ async function finalizarCompra() {
         const datos = await respuesta.json();
 
         if (!respuesta.ok) {
+            // 401 sin cuenta, 404 un disco ya no existe, 409 no alcanzan las copias
             mostrarAviso(datos.mensaje || 'No se pudo completar la compra');
+
+            // Volvemos a pedir los discos para mostrar el stock real
+            discos = await obtenerDiscos();
+            pintarCarrito();
             return;
         }
 
@@ -144,7 +160,6 @@ async function finalizarCompra() {
 }
 
 function mostrarConfirmacion(numeroPedido) {
-
     document.querySelector('#carrito').innerHTML = `
         <section class="seccion confirmacion">
             <div class="palomita">

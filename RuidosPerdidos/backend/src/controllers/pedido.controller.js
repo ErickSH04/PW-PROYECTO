@@ -110,7 +110,7 @@ const crearPedido = async (req, res) => {
         const envio = subtotal >= ENVIO_GRATIS_DESDE ? 0 : COSTO_ENVIO;
 
         const pedido = await Pedido.create({
-            numero: 'TM-' + Date.now().toString(36).toUpperCase(),
+            numero: 'RP-' + Date.now().toString(36).toUpperCase(),
             usuarioId,
             productos,
             subtotal,
