@@ -11,7 +11,7 @@ const iniciarServidor = async () => {
     await conectarDB();
 
     app.listen(PORT, () => {
-        console.log(`Servidor ejecutándose en http://localhost:${PORT}`);
+        console.log(`Servicio ejecutándose en http://localhost:${PORT}`);
     });
 };
 
