@@ -6,6 +6,9 @@
 const ENVIO_GRATIS_DESDE = 999;
 const COSTO_ENVIO = 99;
 
+// Dirección del backend (carpeta backend/, se arranca con "npm run dev")
+const URL_PEDIDOS = 'http://localhost:3000/api/pedidos';
+
 const lista = document.querySelector('#lista-carrito');
 const resumen = document.querySelector('#resumen');
 
@@ -104,9 +107,39 @@ function quitarDelCarrito(id) {
     mostrarAviso(`Se quitó "${disco.titulo}" del carrito`);
 }
 
-function finalizarCompra() {
-    const numeroPedido = 'TM-' + Date.now().toString().slice(-6);
-    guardarCarrito([]);
+// Manda el carrito al servidor: ahí se resta el stock y se guarda el pedido
+async function finalizarCompra() {
+    const boton = document.querySelector('#finalizar');
+    const articulos = leerCarrito().map(({ id, cantidad }) => ({ id, cantidad }));
+
+    boton.disabled = true;
+    boton.textContent = 'Procesando...';
+
+    try {
+        const respuesta = await fetch(URL_PEDIDOS, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ articulos })
+        });
+        const datos = await respuesta.json();
+
+        if (!respuesta.ok) {
+            mostrarAviso(datos.mensaje || 'No se pudo completar la compra');
+            return;
+        }
+
+        guardarCarrito([]);
+        mostrarConfirmacion(datos.pedido.numero);
+    } catch (error) {
+        console.error(error);
+        mostrarAviso('No se pudo conectar con el servidor. Intenta de nuevo.');
+    } finally {
+        boton.disabled = false;
+        boton.textContent = 'Finalizar compra';
+    }
+}
+
+function mostrarConfirmacion(numeroPedido) {
 
     document.querySelector('#carrito').innerHTML = `
         <section class="seccion confirmacion">

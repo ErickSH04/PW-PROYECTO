@@ -1,6 +1,8 @@
 
 const express = require('express');
 const cors = require('cors');
+const pedidoRoutes = require('./routes/pedido.routes');
+const { rutaNoEncontrada, manejarErrores } = require('./middlewares/error.middleware');
 
 const app = express();
 
@@ -14,5 +16,12 @@ app.get('/', (req, res) => {
         mensaje: 'API REST de Ruidos Perdidos funcionando correctamente'
     });
 });
+
+// Rutas de la API
+app.use('/api/pedidos', pedidoRoutes);
+
+// Errores (siempre al final)
+app.use(rutaNoEncontrada);
+app.use(manejarErrores);
 
 module.exports = app;
